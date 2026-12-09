@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" fill="none" role="img" aria-label="OFFLIST PRESENTS Horizontal Light Logo">
+  <title>OFFLIST PRESENTS — Horizontal Wordmark (Light / Print)</title>
+  <!-- Pure White Surface -->
+  <rect width="1000" height="280" fill="#FFFFFF"/>
+  <!-- Balanced Brand Spectrum Top Bar -->
+  <rect x="0" y="0" width="167" height="6" fill="#FF2E54"/>
+  <rect x="167" y="0" width="167" height="6" fill="#00E5FF"/>
+  <rect x="334" y="0" width="166" height="6" fill="#7C3AED"/>
+  <rect x="500" y="0" width="167" height="6" fill="#FF007A"/>
+  <rect x="667" y="0" width="167" height="6" fill="#FFB800"/>
+  <rect x="834" y="0" width="166" height="6" fill="#1D4ED8"/>
+
+  <!-- Left O// Monogram -->
+  <g transform="translate(48, 44) scale(0.375)">
+    <rect x="24" y="24" width="464" height="464" stroke="#050505" stroke-width="32"/>
+    <rect x="96" y="120" width="144" height="272" stroke="#050505" stroke-width="32"/>
+    <polygon points="340,104 374,104 310,408 276,408" fill="#FF2E54"/>
+    <polygon points="398,104 432,104 368,408 334,408" fill="#050505"/>
+  </g>
+
+  <!-- Font-Independent Geometric Vector Wordmark: OFFLIST -->
+  <g fill="#050505">
+    <!-- O -->
+    <path fill-rule="evenodd" d="M284 72 H376 V180 H284 Z M306 94 V158 H354 V94 Z"/>
+    <!-- F -->
+    <path d="M398 72 H476 V94 H420 V116 H464 V138 H420 V180 H398 Z"/>
+    <!-- F -->
+    <path d="M496 72 H574 V94 H518 V116 H562 V138 H518 V180 H496 Z"/>
+    <!-- L -->
+    <path d="M594 72 H616 V158 H670 V180 H594 Z"/>
+    <!-- I -->
+    <path d="M690 72 H714 V180 H690 Z"/>
+    <!-- S -->
+    <path d="M736 72 H822 V94 H758 V115 H822 V180 H736 V158 H800 V137 H736 Z"/>
+    <!-- T -->
+    <path d="M842 72 H928 V94 H896 V180 H874 V94 H842 Z"/>
+  </g>
+
+  <!-- Sub-Lockup: PRESENTS // CHICAGO -->
+  <text x="286" y="226" fill="#050505" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="11">PRESENTS</text>
+  <polygon points="562,205 572,205 562,230 552,230" fill="#FF2E54"/>
+  <polygon points="578,205 588,205 578,230 568,230" fill="#050505"/>
+  <text x="610" y="226" fill="#050505" fill-opacity="0.65" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="10">CHICAGO</text>
+</svg>

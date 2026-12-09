@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://offlistpresents.com/sitemap.xml

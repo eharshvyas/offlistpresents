@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="OFFLIST PRESENTS Transparent Monogram Watermark">
+  <title>OFFLIST PRESENTS — Transparent Photo &amp; LED Screen Mark</title>
+  <!-- Outer Architectural Frame -->
+  <rect x="24" y="24" width="464" height="464" stroke="#FFFFFF" stroke-width="32"/>
+  <!-- Geometric O -->
+  <rect x="96" y="120" width="144" height="272" stroke="#FFFFFF" stroke-width="32"/>
+  <!-- Infrared Crimson Slash 1 -->
+  <polygon points="340,104 374,104 310,408 276,408" fill="#FF2E54"/>
+  <!-- Pure White Slash 2 -->
+  <polygon points="398,104 432,104 368,408 334,408" fill="#FFFFFF"/>
+</svg>
