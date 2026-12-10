@@ -2451,10 +2451,10 @@ export default function App() {
         ================================================================== */}
         <section
           aria-labelledby="hero-heading"
-          className="relative min-h-[88vh] bg-transparent flex flex-col justify-between overflow-hidden"
+          className="relative min-h-[88vh] bg-transparent flex flex-col justify-between overflow-x-clip"
         >
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-12 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 relative z-10">
               <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E11D2E]/15 border border-[#E11D2E]/40 text-[#F4EFE6] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase backdrop-blur-md">
                   <span className="relative flex h-2 w-2">
@@ -2473,8 +2473,8 @@ export default function App() {
               </h1>
 
               {/* Monumental Edge-to-Edge Signature Tilted-Slash OFFLIST Display */}
-              <div className="relative inline-block max-w-full">
-                <div className="font-display font-extrabold text-[clamp(3.6rem,17vw,7.4rem)] leading-[0.84] tracking-[-0.045em] uppercase text-[#F4EFE6]">
+              <div className="relative inline-block max-w-full pr-1">
+                <div className="font-display font-extrabold text-[clamp(3.6rem,17vw,7.4rem)] leading-[0.92] tracking-[-0.045em] uppercase text-[#F4EFE6]">
                   OFFLIST
                 </div>
                 <div
