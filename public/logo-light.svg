@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" fill="none" role="img" aria-label="OFFLIST PRESENTS Horizontal Light Wordmark">
+  <title>OFFLIST PRESENTS — Light Wordmark</title>
+  <rect width="1000" height="320" fill="#F4EFE6"/>
+  <g transform="translate(150, 42) scale(1.25)">
+    <g fill="#050505">
+      <path fill-rule="evenodd" d="M32 24 H102 V156 H32 Z M51 44 V136 H83 V44 Z"/>
+      <path d="M116 24 H178 V44 H136 V80 H170 V100 H136 V156 H116 Z"/>
+      <path d="M192 24 H254 V44 H212 V80 H246 V100 H212 V156 H192 Z"/>
+      <path d="M268 24 H288 V136 H332 V156 H268 Z"/>
+      <path d="M346 24 H368 V156 H346 Z"/>
+      <path d="M382 24 H450 V44 H402 V80 H450 V156 H382 V136 H430 V100 H382 Z"/>
+      <path d="M464 24 H532 V44 H508 V156 H488 V44 H464 Z"/>
+    </g>
+    <line x1="16" y1="142" x2="544" y2="38" stroke="#E11D2E" stroke-width="16"/>
+  </g>
+  <text x="500" y="284" text-anchor="middle" fill="#050505" fill-opacity="0.72" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="14">PRESENTS · CHICAGO</text>
+</svg>

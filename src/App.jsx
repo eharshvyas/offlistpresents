@@ -16,7 +16,6 @@ import {
   Image as ImageIcon,
   Download,
   Search,
-  Globe,
   Code,
   Star,
   CheckCircle2,
@@ -29,15 +28,8 @@ import {
   ChevronRight,
   CheckSquare,
   Square,
-  Sliders,
-  FileText,
   Layers,
-  Volume2,
-  VolumeX,
-  Zap,
-  Disc3,
-  Radio,
-  SlidersHorizontal
+  Plus
 } from 'lucide-react';
 
 const Instagram = ({ className = '' }) => (
@@ -47,7 +39,7 @@ const Instagram = ({ className = '' }) => (
 );
 
 // ============================================================================
-// BRAND CONSTANTS & INITIAL DATA — OFFLIST PRESENTS (CHICAGO & SUBURBS)
+// BRAND CONSTANTS & INITIAL DATA — OFFLIST PRESENTS (CHICAGO)
 // ============================================================================
 
 const SITE_URL = 'https://offlistpresents.com';
@@ -55,56 +47,21 @@ const OFFICIAL_EMAIL = 'info@offlistpresents.com';
 const INSTAGRAM_URL = 'https://www.instagram.com/offlist.presents';
 const INSTAGRAM_HANDLE = '@offlist.presents';
 
-const DJ_DECK_PRESETS = [
-  {
-    id: 'bollywood-noir',
-    name: 'BOLLYWOOD NOIR',
-    shortName: 'BOLLYWOOD',
-    bpm: 128,
-    color: '#FF2E54',
-    pattern: 'bollywood',
-    desc: 'Flagship Bollywood remixes, Punjabi club edits & Desi House.'
-  },
-  {
-    id: 'tech-house',
-    name: 'TECH HOUSE',
-    shortName: 'TECH HOUSE',
-    bpm: 124,
-    color: '#00E5FF',
-    pattern: 'house',
-    desc: 'Driving Chicago House basslines & peak-hour warehouse percussion.'
-  },
-  {
-    id: 'desi-hiphop',
-    name: 'DESI x HIP-HOP',
-    shortName: 'HIP-HOP',
-    bpm: 102,
-    color: '#FF007A',
-    pattern: 'hiphop',
-    desc: 'Heavy 808s, chart-topping Hip-Hop & Bhangra crossover mashups.'
-  },
-  {
-    id: 'afro-house',
-    name: 'AFRO-HOUSE',
-    shortName: 'AFRO-HOUSE',
-    bpm: 120,
-    color: '#7C3AED',
-    pattern: 'afro',
-    desc: 'Hypnotic Afro-House drums, melodic synths & late-night grooves.'
-  }
-];
-
-const LIGHTING_SCENES = ['LASER SWEEP', 'CLUB WASH', 'STROBE PULSE', 'PURE B&W'];
+const BRAND_RED = '#E11D2E';
+const BRAND_OFFWHITE = '#F4EFE6';
 
 const MARQUEE_ITEMS = [
+  'BEYOND THE ORDINARY',
+  'OUTSIDE THE EXPECTED',
+  'EXCLUSIVE PARTIES',
   'BOLLYWOOD NIGHTS',
   'HOUSE & AFRO-HOUSE',
-  'HIP-HOP',
+  'CITYWIDE BAR CRAWLS',
+  'VENUE TAKEOVERS',
   'RIVER NORTH',
   'WEST LOOP',
   'GOLD COAST',
-  'FULTON MARKET',
-  'ALL ACROSS CHICAGO'
+  'CHICAGO'
 ];
 
 const CHICAGO_DISTRICTS = [
@@ -117,107 +74,205 @@ const CHICAGO_DISTRICTS = [
   'Downtown Loop'
 ];
 
-const CHICAGOLAND_SUBURBS = [
-  'Naperville',
-  'Schaumburg',
-  'Oak Brook',
-  'Evanston',
-  'Skokie',
-  'Downers Grove'
+const CHICAGO_PARTNER_VENUES = [
+  'ĒLA',
+  'Hubbard Inn',
+  'Gold Coast Social',
+  'Hideaway',
+  'Rocbar',
+  'Tunnel',
+  'Tree House',
+  'Esco',
+  'Bodega',
+  'Bandit',
+  'Good Night John Boy',
+  'PB&J',
+  'Victory and Vice',
+  'Fame',
+  'Lore'
+];
+
+const WHAT_WE_DO_ITEMS = [
+  {
+    title: 'ONE-OFF',
+    desc: 'Single events, launches and special nights, planned from start to finish.'
+  },
+  {
+    title: 'MONTHLY',
+    desc: 'Recurring series with a consistent crowd, sound and home.'
+  },
+  {
+    title: 'BAR CRAWLS',
+    desc: 'Multi-venue nights with a route, a pass and a theme.'
+  },
+  {
+    title: 'NETWORKING',
+    desc: 'Curated rooms for people who want to meet the right people.'
+  },
+  {
+    title: 'DAY PARTIES',
+    desc: 'Daytime sets, outdoor spaces and good company.'
+  },
+  {
+    title: 'WELLNESS & BRUNCH',
+    desc: 'Slower mornings and restorative afternoons, done with care.'
+  }
+];
+
+const SERVICE_PACKAGES = [
+  {
+    id: 'venue-rental',
+    title: 'VENUE RENTAL',
+    desc: 'Book one of our partner venues for your own event, with us handling the setup and the night.',
+    includes: 'Venue booking · setup · sound & staffing'
+  },
+  {
+    id: 'private-planning',
+    title: 'PRIVATE PLANNING',
+    desc: 'We plan and produce your own event, from concept and vendors to the day itself.',
+    includes: 'Concept · vendors · production · on-site team'
+  },
+  {
+    id: 'nightlife-access',
+    title: 'NIGHTLIFE ACCESS',
+    desc: 'Guest lists, VIP tables and wristbands for the nights you want to get into.',
+    includes: 'Guest lists · VIP tables · wristbands'
+  },
+  {
+    id: 'yacht-charter',
+    title: 'YACHT CHARTER',
+    desc: 'A private skyline cruise for your group, with the city lit up around you.',
+    includes: 'Private charter · skyline route · crew'
+  },
+  {
+    id: 'exotic-luxury-rentals',
+    title: 'EXOTIC & LUXURY RENTALS',
+    desc: 'Exotic and luxury vehicles for your night, arranged in-house.',
+    includes: 'Vehicle selection · delivery · insurance'
+  }
+];
+
+const ADD_ON_ITEMS = [
+  {
+    id: 'photographer',
+    title: 'PHOTOGRAPHER',
+    desc: 'Event photos delivered after the night.'
+  },
+  {
+    id: 'videographer',
+    title: 'VIDEOGRAPHER',
+    desc: 'Short-form video for your socials.'
+  },
+  {
+    id: 'party-bus',
+    title: 'PARTY BUS',
+    desc: 'Group transport for your crew.'
+  },
+  {
+    id: 'sprinter-van',
+    title: 'SPRINTER VAN',
+    desc: 'Mid-size group transport for smaller crews.'
+  },
+  {
+    id: 'additional-venue',
+    title: 'ADDITIONAL VENUE',
+    desc: 'Add more than one venue to any package for a multi-stop night.'
+  },
+  {
+    id: 'dinner',
+    title: 'DINNER',
+    desc: 'Dinner reservations arranged through our connections, added to any package.'
+  }
 ];
 
 const INITIAL_EVENTS = [
   {
-    id: 'bollywood-noir-midnight',
-    title: 'BOLLYWOOD NOIR: MIDNIGHT EDITION',
-    genre: 'BOLLYWOOD',
-    genreLabel: 'Bollywood · Punjabi · Desi House',
+    id: 'this-is-house-ela',
+    title: 'THIS IS HOUSE',
+    genre: 'HOUSE',
+    genreLabel: 'House · Afro-House · Late Night',
     district: 'River North',
     date: 'Fri, Dec 18, 2026',
     isoDate: '2026-12-18T22:00:00-06:00',
     time: '10:00 PM – 3:00 AM',
-    venue: 'ĒLA Nightclub',
+    venue: 'ĒLA Lounge',
     address: '222 W Ontario St, River North, Chicago',
-    lineup: 'DJ AARYA · KABIR B2B RHEA · OFFLIST RESIDENTS',
+    lineup: 'FEATURING DJ CALEEB · OFFLIST RESIDENTS',
     dressCode: 'Upscale Nightlife / Sharp Monochrome & Evening Attire',
-    price: 'From $20',
-    capacity: 92,
+    capacity: 91,
     status: 'ALMOST FULL',
     featured: true,
     ticketUrl: 'https://www.eventbrite.com/e/offlist-presents-this-is-house-tickets-2005419300111',
     bannerUrl:
       'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=85',
     description:
-      'Chicago’s flagship late-night Bollywood & Desi House experience inside ĒLA Nightclub. High-energy Bollywood remixes, Punjabi anthems, and custom club lighting until 3 AM.'
+      'Pure Chicago House and late-night grooves inside ĒLA Lounge featuring DJ Caleeb. High-output sound, curated room energy, and seamless priority entry until 3 AM.'
   },
   {
-    id: 'this-is-house-session',
-    title: 'THIS IS HOUSE: LATE NIGHT SESSION',
-    genre: 'HOUSE & AFRO',
-    genreLabel: 'Deep & Afro-House',
-    district: 'West Loop',
+    id: 'bollywood-noir-midnight',
+    title: 'BOLLYWOOD NOIR: MIDNIGHT EDITION',
+    genre: 'BOLLYWOOD',
+    genreLabel: 'Bollywood · Punjabi · Desi House',
+    district: 'River North',
     date: 'Sat, Dec 19, 2026',
     isoDate: '2026-12-19T22:00:00-06:00',
     time: '10:00 PM – 3:00 AM',
-    venue: 'West Loop Underground',
-    address: 'Fulton & Halsted Corridor, West Loop, Chicago',
-    lineup: 'KAIRO · NALA V · SAINT 312',
-    dressCode: 'Dark Minimalist / Street-Luxe',
-    price: 'From $15',
-    capacity: 78,
-    status: 'LIMITED',
+    venue: 'ĒLA Nightclub',
+    address: '222 W Ontario St, River North, Chicago',
+    lineup: 'DJ AARYA · KABIR B2B RHEA · OFFLIST RESIDENTS',
+    dressCode: 'Upscale Nightlife / Monochrome & Evening Attire',
+    capacity: 88,
+    status: 'SELLING FAST',
     featured: false,
     ticketUrl: 'https://www.eventbrite.com/o/offlist-122015469086',
     bannerUrl:
       'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85',
     description:
-      'Pure Chicago House, Afro-House percussion, and hypnotic late-night grooves in a raw West Loop sound room.'
+      'One of our signature Chicago attractions—high-energy Bollywood remixes, Punjabi anthems, and Desi House edits in an elevated River North club room.'
+  },
+  {
+    id: 'santas-blacklist-crawl',
+    title: "SANTA'S BLACKLIST: BAR CRAWL",
+    genre: 'BAR CRAWLS',
+    genreLabel: 'The Christmas Bar Crawl · Multi-Venue',
+    district: 'West Loop & River North',
+    date: 'Sat, Dec 20, 2026',
+    isoDate: '2026-12-20T14:00:00-06:00',
+    time: '2:00 PM – LATE',
+    venue: 'Fame · Lore · Victory and Vice & More',
+    address: 'River North & West Loop Route, Chicago',
+    lineup: 'MULTI-VENUE ROUTE · DRINK SPECIALS · WRISTBAND ACCESS',
+    dressCode: 'Festive Red, Black & White / Holiday Crawl Attire',
+    capacity: 82,
+    status: 'LIMITED',
+    featured: false,
+    ticketUrl: 'https://www.eventbrite.com/o/offlist-122015469086',
+    bannerUrl:
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
+    description:
+      'Citywide holiday bar crawl connecting Fame, Lore, Victory and Vice, and top partner rooms across Chicago with curated routes, drink specials, and priority entry.'
   },
   {
     id: 'desi-x-hiphop-gold-coast',
-    title: 'DESI x HIP-HOP: GOLD COAST TAKEOVER',
+    title: 'GOLD COAST AFTER DARK',
     genre: 'HIP-HOP',
-    genreLabel: 'Bollywood Mashups · Hip-Hop',
+    genreLabel: 'Hip-Hop · Open Format · Bollywood Edits',
     district: 'Gold Coast',
     date: 'Fri, Dec 25, 2026',
     isoDate: '2026-12-25T22:00:00-06:00',
     time: '10:00 PM – 3:00 AM',
-    venue: 'Gold Coast Premier Room',
-    address: 'Division & Rush District, Gold Coast, Chicago',
+    venue: 'Gold Coast Social',
+    address: 'Division & Rush Corridor, Gold Coast, Chicago',
     lineup: 'DJ VEXX · DEVON · SPECIAL GUEST SELECTOR',
-    dressCode: 'Elevated Cocktail / No Athletic Wear',
-    price: 'From $20',
-    capacity: 64,
+    dressCode: 'Elevated Nightlife / No Athletic Wear',
+    capacity: 68,
     status: 'OPEN',
     featured: false,
     ticketUrl: 'https://www.eventbrite.com/o/offlist-122015469086',
     bannerUrl:
       'https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=1200&q=85',
     description:
-      'High-voltage holiday takeover fusing chart-topping Hip-Hop with relentless Bollywood & Bhangra club mashups in the heart of Gold Coast.'
-  },
-  {
-    id: 'nye-2027-all-access',
-    title: 'NYE 2027: ALL-ACCESS CHICAGO',
-    genre: 'ALL-ACCESS',
-    genreLabel: 'Bollywood · House · Open Format',
-    district: 'River North & Fulton Market',
-    date: 'Thu, Dec 31, 2026',
-    isoDate: '2026-12-31T21:00:00-06:00',
-    time: '9:00 PM – 4:00 AM',
-    venue: 'Multi-Venue River North & Fulton Market',
-    address: 'Exact Check-In Dispatched via info@offlistpresents.com',
-    lineup: 'TWO ROOMS · HEADLINING BOLLYWOOD & HOUSE COLLECTIVE',
-    dressCode: 'Black & White Formal / Couture Nightlife',
-    price: 'Early Access RSVP',
-    capacity: 88,
-    status: 'SELLING FAST',
-    featured: false,
-    ticketUrl: 'https://www.eventbrite.com/o/offlist-122015469086',
-    bannerUrl:
-      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
-    description:
-      'Ring in 2027 across two curated Chicago rooms. Midnight countdown production, VIP bottle service, and seamless priority entry.'
+      'Late-night Gold Coast venue takeover blending chart-topping Hip-Hop, R&B, and custom Bollywood club edits designed for packed dancefloors.'
   }
 ];
 
@@ -225,8 +280,8 @@ const INITIAL_ARCHIVE = [
   {
     id: 'arc-1',
     url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1000&q=85',
-    caption: 'BOLLYWOOD NOIR // MAIN ROOM AT ĒLA',
-    category: 'BOLLYWOOD',
+    caption: 'MAIN ROOM TAKEOVER // ĒLA LOUNGE',
+    category: 'NIGHTLIFE',
     date: 'NOV 2026 · RIVER NORTH',
     span: 'md:col-span-2 md:row-span-2'
   },
@@ -234,15 +289,15 @@ const INITIAL_ARCHIVE = [
     id: 'arc-2',
     url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=85',
     caption: 'PACKED FLOOR AT 2:15 AM',
-    category: 'CROWD',
+    category: 'BOLLYWOOD',
     date: 'NOV 2026 · RIVER NORTH',
     span: 'md:col-span-1 md:row-span-1'
   },
   {
     id: 'arc-3',
     url: 'https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=900&q=85',
-    caption: 'WEST LOOP AFTER-HOURS',
-    category: 'HOUSE',
+    caption: 'BLACKOUT WEDNESDAY BAR CRAWL',
+    category: 'BAR CRAWL',
     date: 'NOV 2026 · WEST LOOP',
     span: 'md:col-span-1 md:row-span-1'
   },
@@ -250,7 +305,7 @@ const INITIAL_ARCHIVE = [
     id: 'arc-4',
     url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=85',
     caption: 'RESIDENT BOOTH // GOLD COAST',
-    category: 'HIP-HOP',
+    category: 'HOUSE',
     date: 'OCT 2026 · GOLD COAST',
     span: 'md:col-span-1 md:row-span-1'
   },
@@ -353,7 +408,7 @@ const INITIAL_RSVPS = [
     phone: '312-555-0148',
     vibe: 'Bollywood',
     eventTitle: 'BOLLYWOOD NOIR: MIDNIGHT EDITION',
-    eventDate: 'Fri, Dec 18, 2026',
+    eventDate: 'Sat, Dec 19, 2026',
     venue: 'ĒLA Nightclub',
     partySize: '+2',
     checkedIn: true,
@@ -363,11 +418,11 @@ const INITIAL_RSVPS = [
     id: 'OFL-26-7319',
     name: 'Dev Patel',
     email: 'dev.patel@example.com',
-    phone: '630-555-0192',
-    vibe: 'House & Afro',
-    eventTitle: 'THIS IS HOUSE: LATE NIGHT SESSION',
-    eventDate: 'Sat, Dec 19, 2026',
-    venue: 'West Loop Underground',
+    phone: '312-555-0192',
+    vibe: 'House',
+    eventTitle: 'THIS IS HOUSE',
+    eventDate: 'Fri, Dec 18, 2026',
+    venue: 'ĒLA Lounge',
     partySize: '+1',
     checkedIn: false,
     createdAt: '2026-12-08 20:05'
@@ -377,10 +432,10 @@ const INITIAL_RSVPS = [
     name: 'Maya Chen',
     email: 'maya.chen@example.com',
     phone: '773-555-0164',
-    vibe: 'Hip-Hop',
-    eventTitle: 'DESI x HIP-HOP: GOLD COAST TAKEOVER',
-    eventDate: 'Fri, Dec 25, 2026',
-    venue: 'Gold Coast Premier Room',
+    vibe: 'Bar Crawl',
+    eventTitle: "SANTA'S BLACKLIST: BAR CRAWL",
+    eventDate: 'Sat, Dec 20, 2026',
+    venue: 'Fame · Lore · Victory and Vice & More',
     partySize: '+3',
     checkedIn: false,
     createdAt: '2026-12-08 21:14'
@@ -389,79 +444,124 @@ const INITIAL_RSVPS = [
 
 const INITIAL_SUBSCRIBERS = [
   { id: 'SUB-101', email: 'aanya.sharma@example.com', source: 'Priority RSVP', createdAt: '2026-12-08' },
-  { id: 'SUB-102', email: 'rohan.k@example.com', source: 'Drop List', createdAt: '2026-12-07' },
-  { id: 'SUB-103', email: 'nina.m@example.com', source: 'Drop List', createdAt: '2026-12-06' }
+  { id: 'SUB-102', email: 'rohan.k@example.com', source: 'Get On The List', createdAt: '2026-12-07' },
+  { id: 'SUB-103', email: 'nina.m@example.com', source: 'Get On The List', createdAt: '2026-12-06' }
 ];
 
 const INITIAL_EMAIL_TEMPLATE = {
   subject: 'OFFLIST PASS CONFIRMED // {{PASS_CODE}} — Chicago Priority Entry',
-  headline: 'YOU ARE ON THE PRIORITY LIST.',
-  body: 'Your digital OFFLIST PRESENTS pass is active. Present your scannable QR code at the priority check-in lane before 11:30 PM for expedited entry.',
-  doorNote: '21+ with valid government-issued physical ID. Upscale monochrome or evening nightlife attire strictly enforced by venue security.',
+  headline: 'YOU ARE ON THE LIST.',
+  body: 'Your digital OFFLIST PRESENTS pass is active. Present your scannable QR code at priority check-in for expedited entry.',
+  doorNote: '21+ with valid government-issued physical ID. Upscale nightlife attire enforced by venue security.',
   footerNote: 'Dispatched by OFFLIST PRESENTS · info@offlistpresents.com · @offlist.presents'
 };
 
 const INITIAL_SEO = {
-  title: 'OFFLIST PRESENTS | Chicago Bollywood Nights, House, Afro-House & Hip-Hop Parties',
+  title: 'OFFLIST PRESENTS | Chicago Nightlife, Exclusive Parties, Bar Crawls & Event Production',
   description:
-    'Chicago’s premier multi-venue nightlife collective. Flagship Bollywood & Desi parties, House, Afro-House, and Hip-Hop events across River North, West Loop, Gold Coast, Fulton Market & Chicagoland suburbs.',
+    'OFFLIST is a Chicago-based nightlife, entertainment, and event production brand. Exclusive parties, Bollywood nights, House sessions, citywide bar crawls, venue rentals, private planning & VIP access across River North, West Loop & Gold Coast.',
   keywords:
-    'Chicago Bollywood parties, Chicago nightlife, River North clubs, West Loop house music, Gold Coast nightlife, Desi parties Chicago, Afro-House Chicago, Naperville Schaumburg nightlife, OFFLIST PRESENTS'
+    'OFFLIST PRESENTS, Chicago nightlife, Chicago events, River North clubs, West Loop bar crawl, Chicago Bollywood parties, Chicago house music, private event planning Chicago, VIP tables Chicago, yacht charter Chicago'
 };
 
 const INITIAL_FAQS = [
   {
     q: 'How does the OFFLIST PRESENTS Priority RSVP pass work?',
-    a: 'Registering generates an instant scannable QR pass and sends confirmation details from info@offlistpresents.com. Show your pass at the dedicated priority check-in lane for faster door access.'
+    a: 'Registering generates an instant scannable QR pass and confirmation details from info@offlistpresents.com. Show your pass at priority check-in for faster door access.'
   },
   {
-    q: 'Which Chicago neighborhoods and venues do you host parties in?',
-    a: 'We curate multi-venue nights across River North, West Loop, Gold Coast, Fulton Market, Streeterville, Wicker Park, and Downtown Loop—welcoming guests from across Chicago and suburbs like Naperville, Schaumburg, Oak Brook, and Evanston.'
+    q: 'What types of events does OFFLIST produce in Chicago?',
+    a: 'We curate every kind of night across Chicago—from exclusive one-off launches, monthly House and Bollywood series, and citywide bar crawls to networking rooms, day parties, and wellness & brunch gatherings.'
   },
   {
-    q: 'What music genres are featured at OFFLIST events?',
-    a: 'Our headline attractions are luxury Bollywood, Punjabi, and Desi House nights, alongside dedicated Chicago House, Afro-House, and Hip-Hop / Open-Format takeovers.'
+    q: 'How do I inquire about VIP tables, venue rentals, or private planning?',
+    a: 'Select any package in our Celebrate With Us section, toggle any add-ons like photographers, sprinter vans, party buses, or dinner reservations, and send your custom inquiry directly to info@offlistpresents.com for tailored pricing.'
   },
   {
-    q: 'How do I book VIP tables or bottle service for a group?',
-    a: 'Use the VIP Tables & Bottle Service calculator on this page to select your district, sound vibe, and venue zone, then send your pre-filled inquiry directly to info@offlistpresents.com.'
+    q: 'Which Chicago neighborhoods and venues do you partner with?',
+    a: 'We work across River North, West Loop, Gold Coast, Fulton Market, Streeterville, Wicker Park, and Downtown Loop—hosting at rooms like ĒLA, Hubbard Inn, Gold Coast Social, Fame, Lore, Bandit, Bodega, Esco, and Victory and Vice.'
   },
   {
     q: 'What is the age requirement and dress code?',
-    a: 'All OFFLIST PRESENTS nightlife events are strictly 21+ with valid physical government ID. We recommend upscale evening or sharp monochrome nightlife attire—no athletic wear or flip-flops.'
+    a: 'All OFFLIST nightlife events and bar crawls are strictly 21+ with valid physical government ID. Upscale evening or monochrome nightlife attire is recommended unless a themed event notes otherwise.'
   }
 ];
 
 // ============================================================================
-// BESPOKE O// VECTOR LOGO MARK & STANDALONE SVG GENERATOR
+// SIGNATURE OFFLIST LOGO — OFF-WHITE CONDENSED WORDMARK + TILTED RED SLASH
 // ============================================================================
 
 function getLogoSvgString(dark = true) {
-  const bg = dark ? '#050505' : '#FFFFFF';
-  const fg = dark ? '#FFFFFF' : '#050505';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none">
-  <rect width="64" height="64" fill="${bg}"/>
-  <rect x="3" y="3" width="58" height="58" stroke="${fg}" stroke-width="4"/>
-  <rect x="12" y="15" width="18" height="34" stroke="${fg}" stroke-width="4"/>
-  <line x1="38" y1="49" x2="46" y2="15" stroke="#FF2E54" stroke-width="4.5"/>
-  <line x1="47" y1="49" x2="55" y2="15" stroke="${fg}" stroke-width="4"/>
+  const bg = dark ? '#050505' : '#F4EFE6';
+  const fg = dark ? '#F4EFE6' : '#050505';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" fill="${bg}"/>
+  <g fill="${fg}">
+    <path fill-rule="evenodd" d="M36 168 H96 V336 H36 Z M53 188 V316 H79 V188 Z"/>
+    <path d="M108 168 H162 V190 H126 V236 H156 V258 H126 V336 H108 Z"/>
+    <path d="M174 168 H228 V190 H192 V236 H222 V258 H192 V336 H174 Z"/>
+    <path d="M240 168 H258 V314 H296 V336 H240 Z"/>
+    <path d="M308 168 H328 V336 H308 Z"/>
+    <path d="M342 168 H402 V190 H360 V238 H402 V336 H342 V314 H384 V260 H342 Z"/>
+    <path d="M414 168 H476 V190 H454 V336 H436 V190 H414 Z"/>
+  </g>
+  <line x1="22" y1="322" x2="490" y2="182" stroke="${BRAND_RED}" stroke-width="24"/>
 </svg>`;
 }
 
-function OfflistLogoMark({ className = 'w-8 h-8', accent = '#FF2E54' }) {
+function OfflistLogoMark({ className = 'w-9 h-9', dark = true }) {
+  const bg = dark ? '#050505' : '#F4EFE6';
+  const fg = dark ? '#F4EFE6' : '#050505';
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="64" height="64" fill="#050505" />
-      <rect x="3" y="3" width="58" height="58" stroke="#FFFFFF" strokeWidth="4" />
-      <rect x="12" y="15" width="18" height="34" stroke="#FFFFFF" strokeWidth="4" />
-      <line x1="38" y1="49" x2="46" y2="15" stroke={accent} strokeWidth="4.5" />
-      <line x1="47" y1="49" x2="55" y2="15" stroke="#FFFFFF" strokeWidth="4" />
+    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+      <rect width="120" height="120" fill={bg} />
+      <rect x="3" y="3" width="114" height="114" stroke={fg} strokeOpacity="0.22" strokeWidth="2.5" />
+      <g fill={fg}>
+        <path fillRule="evenodd" d="M12 38 H26 V82 H12 Z M16 44 V76 H22 V44 Z" />
+        <path d="M29 38 H41 V44 H33 V56 H40 V62 H33 V82 H29 Z" />
+        <path d="M44 38 H56 V44 H48 V56 H55 V62 H48 V82 H44 Z" />
+        <path d="M59 38 H64 V76 H72 V82 H59 Z" />
+        <path d="M75 38 H80 V82 H75 Z" />
+        <path d="M83 38 H96 V44 H88 V57 H96 V82 H83 V76 H91 V63 H83 Z" />
+        <path d="M99 38 H111 V44 H107 V82 H103 V44 H99 Z" />
+      </g>
+      <line x1="8" y1="90" x2="112" y2="30" stroke={BRAND_RED} strokeWidth="6.5" />
     </svg>
+  );
+}
+
+function OfflistWordmark({ className = 'h-9 w-auto', showPresents = true, dark = true }) {
+  const fg = dark ? BRAND_OFFWHITE : '#050505';
+  const subFg = dark ? 'rgba(244,239,230,0.68)' : 'rgba(5,5,5,0.68)';
+  return (
+    <div className="inline-flex items-baseline gap-2.5 select-none">
+      <svg
+        viewBox="0 0 264 78"
+        fill="none"
+        className={className}
+        role="img"
+        aria-label="OFFLIST"
+      >
+        <g fill={fg}>
+          <path fillRule="evenodd" d="M12 10 H44 V68 H12 Z M21 19 V59 H35 V19 Z" />
+          <path d="M51 10 H80 V19 H60 V34 H76 V43 H60 V68 H51 Z" />
+          <path d="M87 10 H116 V19 H96 V34 H112 V43 H96 V68 H87 Z" />
+          <path d="M123 10 H132 V59 H152 V68 H123 Z" />
+          <path d="M159 10 H169 V68 H159 Z" />
+          <path d="M177 10 H209 V19 H186 V34 H209 V68 H177 V59 H200 V43 H177 Z" />
+          <path d="M216 10 H252 V19 H239 V68 H229 V19 H216 Z" />
+        </g>
+        <line x1="6" y1="62" x2="258" y2="16" stroke={BRAND_RED} strokeWidth="7.5" />
+      </svg>
+      {showPresents && (
+        <span
+          className="font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.26em] uppercase"
+          style={{ color: subFg }}
+        >
+          presents
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -669,10 +769,10 @@ function ScannableQR({ value = SITE_URL, size = 140, className = '' }) {
 }
 
 // ============================================================================
-// GPU-OPTIMIZED VOLUMETRIC DJ LIGHTING RIG & LASER CANVAS
+// GPU-OPTIMIZED VOLUMETRIC CLUB LIGHTING CANVAS (RED & WHITE OVER OBSIDIAN)
 // ============================================================================
 
-function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER SWEEP', dropActive = false }) {
+function AmbientClubLightingCanvas() {
   const canvasRef = useRef(null);
   const pointerRef = useRef({ x: -1000, y: -1000 });
 
@@ -700,13 +800,13 @@ function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER S
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const motes = Array.from({ length: 34 }, () => ({
+    const motes = Array.from({ length: 30 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1 + Math.random() * 1.8,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -0.12 - Math.random() * 0.35,
-      a: 0.15 + Math.random() * 0.35
+      r: 1 + Math.random() * 1.6,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: -0.1 - Math.random() * 0.3,
+      a: 0.14 + Math.random() * 0.3
     }));
 
     const onMove = (e) => {
@@ -724,36 +824,32 @@ function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER S
       }
 
       ctx.clearRect(0, 0, width, height);
-
       const t = now * 0.001;
-      const beatHz = bpm / 60;
-      const beatWave = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * (beatHz * 0.5));
-      const isMono = scene === 'PURE B&W';
-      const primary = isMono ? '#FFFFFF' : accentColor;
-      const secondary = isMono ? '#FFFFFF' : '#00E5FF';
-      const intensity = dropActive ? 1.65 : scene === 'STROBE PULSE' ? 0.8 + beatWave * 0.65 : 1;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
 
+      // Subtle overhead architectural spotlights (Crimson + White)
       const anchors = [width * 0.18, width * 0.5, width * 0.82];
       anchors.forEach((ax, idx) => {
         const sweep = prefersReduced
-          ? (idx - 1) * 0.25
-          : Math.sin(t * (0.55 + idx * 0.14) + idx * 2.1) * 0.52;
-        const spread = scene === 'CLUB WASH' ? 240 : 150;
-        const endX = ax + Math.sin(sweep) * height * 0.85;
+          ? (idx - 1) * 0.22
+          : Math.sin(t * (0.42 + idx * 0.12) + idx * 2.1) * 0.45;
+        const spread = 155;
+        const endX = ax + Math.sin(sweep) * height * 0.8;
         const endY = height * 1.05;
 
+        const isRed = idx === 1;
+        const col = isRed ? BRAND_RED : '#FFFFFF';
         const grad = ctx.createLinearGradient(ax, 0, endX, endY);
-        const col = idx === 1 ? primary : secondary;
-        grad.addColorStop(0, `${col}${isMono ? '22' : '30'}`);
-        grad.addColorStop(0.55, `${col}${isMono ? '0D' : '12'}`);
+        grad.addColorStop(0, `${col}${isRed ? '24' : '14'}`);
+        grad.addColorStop(0.55, `${col}${isRed ? '0B' : '06'}`);
         grad.addColorStop(1, 'rgba(0,0,0,0)');
 
         ctx.save();
-        ctx.globalAlpha = Math.min(1, 0.55 * intensity);
+        ctx.globalAlpha = 0.62;
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.moveTo(ax - 12, 0);
-        ctx.lineTo(ax + 12, 0);
+        ctx.moveTo(ax - 10, 0);
+        ctx.lineTo(ax + 10, 0);
         ctx.lineTo(endX + spread, endY);
         ctx.lineTo(endX - spread, endY);
         ctx.closePath();
@@ -761,37 +857,36 @@ function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER S
         ctx.restore();
       });
 
-      if (scene === 'LASER SWEEP' || scene === 'STROBE PULSE' || dropActive) {
-        const beamCount = dropActive ? 6 : 4;
-        ctx.save();
-        ctx.lineWidth = dropActive ? 2 : 1.25;
-        for (let i = 0; i < beamCount; i++) {
-          const originX = (width / (beamCount + 1)) * (i + 1);
-          const angle = prefersReduced
-            ? (i - 1.5) * 0.3
-            : Math.sin(t * (0.9 + i * 0.2) + i) * 0.75;
-          const targetX = originX + Math.sin(angle) * height * 1.1;
-          ctx.strokeStyle = i % 2 === 0 ? primary : secondary;
-          ctx.globalAlpha = (0.14 + beatWave * 0.16) * (dropActive ? 1.6 : 1);
-          ctx.beginPath();
-          ctx.moveTo(originX, 0);
-          ctx.lineTo(targetX, height);
-          ctx.stroke();
-        }
-        ctx.restore();
+      // Crisp diagonal architectural red & white laser hairlines
+      ctx.save();
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < 4; i++) {
+        const originX = (width / 5) * (i + 1);
+        const angle = prefersReduced
+          ? (i - 1.5) * 0.28
+          : Math.sin(t * (0.65 + i * 0.18) + i) * 0.65;
+        const targetX = originX + Math.sin(angle) * height * 1.05;
+        ctx.strokeStyle = i % 2 === 0 ? BRAND_RED : '#FFFFFF';
+        ctx.globalAlpha = 0.09 + pulse * 0.08;
+        ctx.beginPath();
+        ctx.moveTo(originX, 0);
+        ctx.lineTo(targetX, height);
+        ctx.stroke();
       }
+      ctx.restore();
 
+      // Subtle pointer glow
       if (pointerRef.current.x > 0 && pointerRef.current.y > 0) {
         const { x, y } = pointerRef.current;
         const pGrad = ctx.createRadialGradient(x, y, 0, x, y, 220);
-        pGrad.addColorStop(0, `${primary}${isMono ? '14' : '1C'}`);
+        pGrad.addColorStop(0, 'rgba(225,29,46,0.11)');
         pGrad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = pGrad;
         ctx.fillRect(x - 220, y - 220, 440, 440);
       }
 
       if (!prefersReduced) {
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = BRAND_OFFWHITE;
         motes.forEach((m) => {
           m.x += m.vx;
           m.y += m.vy;
@@ -801,15 +896,12 @@ function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER S
           }
           if (m.x < -10) m.x = width + 10;
           if (m.x > width + 10) m.x = -10;
-          ctx.globalAlpha = m.a * (0.65 + beatWave * 0.35);
+          ctx.globalAlpha = m.a * (0.65 + pulse * 0.35);
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
           ctx.fill();
         });
         ctx.globalAlpha = 1;
-      }
-
-      if (!prefersReduced) {
         rafId = requestAnimationFrame(draw);
       }
     };
@@ -821,7 +913,7 @@ function DJLightingCanvas({ accentColor = '#FF2E54', bpm = 128, scene = 'LASER S
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
     };
-  }, [accentColor, bpm, scene, dropActive]);
+  }, []);
 
   return (
     <canvas
@@ -980,21 +1072,17 @@ function MaskedReveal({ children, delay = 0, className = '' }) {
   );
 }
 
-function SplitFlapDigit({ val, label, accent = '#FF2E54' }) {
+function SplitFlapDigit({ val, label, accent = '#E11D2E' }) {
   return (
-    <div className="bg-[#050505] border border-white/20 py-2.5 text-center relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[1px] bg-white/10"
-      />
+    <div className="rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10 py-2.5 text-center relative overflow-hidden">
       <div
         key={val}
-        className="flap-tick font-mono-tech text-lg sm:text-xl font-bold text-white leading-none"
+        className="flap-tick font-mono-tech text-base sm:text-lg font-bold text-[#F4EFE6] leading-none"
       >
         {val}
       </div>
       <div
-        className="font-mono-tech text-[9px] tracking-[0.2em] mt-1"
+        className="font-mono-tech text-[9px] tracking-[0.2em] mt-1 opacity-85"
         style={{ color: accent }}
       >
         {label}
@@ -1084,7 +1172,7 @@ function RadialColorClubPhoto({ src, alt, fallbackIndex = 0, accent = '#FF007A' 
 
 function SpecularCard({
   children,
-  accent = '#FF2E54',
+  accent = '#E11D2E',
   enableTilt = true,
   className = '',
   style = {},
@@ -1100,8 +1188,8 @@ function SpecularCard({
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setState({
-      rx: enableTilt ? (py - 0.5) * -8 : 0,
-      ry: enableTilt ? (px - 0.5) * 8 : 0,
+      rx: enableTilt ? (py - 0.5) * -6 : 0,
+      ry: enableTilt ? (px - 0.5) * 6 : 0,
       gx: px * 100,
       gy: py * 100,
       active: true
@@ -1116,7 +1204,7 @@ function SpecularCard({
       style={{
         ...style,
         transform: enableTilt
-          ? `perspective(1000px) rotateX(${state.rx}deg) rotateY(${state.ry}deg)`
+          ? `perspective(1100px) rotateX(${state.rx}deg) rotateY(${state.ry}deg)`
           : undefined,
         transition: state.active
           ? 'transform 90ms linear'
@@ -1125,17 +1213,12 @@ function SpecularCard({
       className={`relative ${className}`}
       {...rest}
     >
-      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -left-2.5 z-30 text-[10px] font-mono-tech text-white/55 select-none">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -top-2.5 -right-2.5 z-30 text-[10px] font-mono-tech text-white/55 select-none">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-2.5 -left-2.5 z-30 text-[10px] font-mono-tech text-white/55 select-none">+</span>
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-2.5 -right-2.5 z-30 text-[10px] font-mono-tech text-white/55 select-none">+</span>
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
         style={{
           opacity: state.active ? 1 : 0,
-          background: `radial-gradient(380px circle at ${state.gx}% ${state.gy}%, ${accent}24, rgba(255,255,255,0.06) 35%, transparent 70%)`
+          background: `radial-gradient(420px circle at ${state.gx}% ${state.gy}%, ${accent}24, rgba(255,255,255,0.06) 35%, transparent 72%)`
         }}
       />
       {children}
@@ -1181,17 +1264,18 @@ function VelocitySkewGrid({ children, className = '' }) {
 }
 
 const SECTION_ACCENTS = [
-  { id: 'main-content', color: '#FF2E54' },
-  { id: 'drops', color: '#00E5FF' },
-  { id: 'circuit', color: '#7C3AED' },
-  { id: 'archive', color: '#FF007A' },
-  { id: 'vip', color: '#FFB800' },
-  { id: 'drop-list', color: '#1D4ED8' }
+  { id: 'main-content', color: BRAND_RED },
+  { id: 'drops', color: BRAND_RED },
+  { id: 'what-we-do', color: '#050505' },
+  { id: 'packages', color: BRAND_RED },
+  { id: 'archive', color: BRAND_OFFWHITE },
+  { id: 'about', color: BRAND_RED },
+  { id: 'drop-list', color: BRAND_RED }
 ];
 
 function ScrollAccentLaser() {
   const [progress, setProgress] = useState(0);
-  const [accent, setAccent] = useState('#FF2E54');
+  const [accent, setAccent] = useState(BRAND_RED);
 
   useEffect(() => {
     const onScroll = () => {
@@ -1215,10 +1299,10 @@ function ScrollAccentLaser() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-16 inset-x-0 z-40 h-[2px] bg-white/10 pointer-events-none"
+      className="fixed top-0 inset-x-0 z-50 h-[2px] bg-white/5 pointer-events-none"
     >
       <div
-        className="h-full transition-colors duration-500"
+        className="h-full transition-colors duration-500 rounded-r-full"
         style={{
           width: `${progress}%`,
           backgroundColor: accent,
@@ -1289,9 +1373,9 @@ function CustomClubCursor() {
       className="pointer-events-none fixed top-0 left-0 z-[90] -translate-x-1/2 -translate-y-1/2 transition-[width,height,background-color] duration-200 flex items-center justify-center mix-blend-difference"
       style={{
         width: label ? 'auto' : '14px',
-        height: label ? '26px' : '14px',
-        padding: label ? '0 10px' : '0',
-        borderRadius: label ? '0px' : '9999px',
+        height: label ? '28px' : '14px',
+        padding: label ? '0 12px' : '0',
+        borderRadius: '9999px',
         backgroundColor: label ? '#FFFFFF' : 'transparent',
         border: '1.5px solid #FFFFFF'
       }}
@@ -1312,7 +1396,7 @@ function CustomClubCursor() {
 export default function App() {
   const [events, setEvents] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_events_v4');
+      const saved = localStorage.getItem('offlist_events_v5');
       if (!saved) return INITIAL_EVENTS;
       const parsed = JSON.parse(saved);
       return Array.isArray(parsed) && parsed.length
@@ -1325,7 +1409,7 @@ export default function App() {
 
   const [archive, setArchive] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_archive_v4');
+      const saved = localStorage.getItem('offlist_archive_v5');
       if (!saved) return INITIAL_ARCHIVE;
       const parsed = JSON.parse(saved);
       return Array.isArray(parsed) && parsed.length
@@ -1338,7 +1422,7 @@ export default function App() {
 
   const [rsvps, setRsvps] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_rsvps_v4');
+      const saved = localStorage.getItem('offlist_rsvps_v5');
       return saved ? JSON.parse(saved) : INITIAL_RSVPS;
     } catch {
       return INITIAL_RSVPS;
@@ -1347,7 +1431,7 @@ export default function App() {
 
   const [subscribers, setSubscribers] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_subs_v4');
+      const saved = localStorage.getItem('offlist_subs_v5');
       return saved ? JSON.parse(saved) : INITIAL_SUBSCRIBERS;
     } catch {
       return INITIAL_SUBSCRIBERS;
@@ -1356,7 +1440,7 @@ export default function App() {
 
   const [emailTemplate, setEmailTemplate] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_email_v4');
+      const saved = localStorage.getItem('offlist_email_v5');
       return saved ? JSON.parse(saved) : INITIAL_EMAIL_TEMPLATE;
     } catch {
       return INITIAL_EMAIL_TEMPLATE;
@@ -1365,7 +1449,7 @@ export default function App() {
 
   const [seoConfig, setSeoConfig] = useState(() => {
     try {
-      const saved = localStorage.getItem('offlist_seo_v4');
+      const saved = localStorage.getItem('offlist_seo_v5');
       return saved ? JSON.parse(saved) : INITIAL_SEO;
     } catch {
       return INITIAL_SEO;
@@ -1374,7 +1458,7 @@ export default function App() {
 
   const [adminPin, setAdminPin] = useState(() => {
     try {
-      return localStorage.getItem('offlist_admin_pin_v4') || '2026';
+      return localStorage.getItem('offlist_admin_pin_v5') || '2026';
     } catch {
       return '2026';
     }
@@ -1386,7 +1470,7 @@ export default function App() {
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
-  const [toast, setToast] = useState({ msg: '', color: '#00E5FF' });
+  const [toast, setToast] = useState({ msg: '', color: BRAND_RED });
   const [copiedId, setCopiedId] = useState(null);
 
   const [rsvpModalOpen, setRsvpModalOpen] = useState(false);
@@ -1397,29 +1481,23 @@ export default function App() {
     name: '',
     email: '',
     phone: '',
-    vibe: 'Bollywood',
+    vibe: 'House',
     partySize: '+1'
   });
   const [generatedPass, setGeneratedPass] = useState(null);
   const [passTilt, setPassTilt] = useState({ x: 0, y: 0 });
 
-  const [vipForm, setVipForm] = useState({
+  // Bespoke Package & VIP Concierge Inquiry (Strictly Inquire For Pricing — Zero Table Prices)
+  const [conciergeForm, setConciergeForm] = useState({
+    packageName: 'NIGHTLIFE ACCESS',
+    addOns: [],
     district: 'River North',
-    vibe: 'Bollywood',
     guests: 8,
-    tier: 'DJ BOOTH STAGE',
+    eventDate: '',
     name: '',
-    contact: ''
+    contact: '',
+    notes: ''
   });
-
-  const [deckOpen, setDeckOpen] = useState(false);
-  const [activeDeck, setActiveDeck] = useState(DJ_DECK_PRESETS[0]);
-  const [lightingScene, setLightingScene] = useState('LASER SWEEP');
-  const [dropActive, setDropActive] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
-  const [eqBars, setEqBars] = useState(() => Array.from({ length: 24 }, () => 22));
-  const audioCtxRef = useRef(null);
-  const stepIndexRef = useRef(0);
 
   const [subEmail, setSubEmail] = useState('');
   const [subConfirmed, setSubConfirmed] = useState(false);
@@ -1436,16 +1514,15 @@ export default function App() {
   const [editingEventId, setEditingEventId] = useState(null);
   const [eventDraft, setEventDraft] = useState({
     title: '',
-    genre: 'BOLLYWOOD',
-    genreLabel: 'Bollywood · Punjabi · Desi House',
+    genre: 'HOUSE',
+    genreLabel: 'House · Late Night',
     district: 'River North',
     date: 'Sat, Jan 16, 2027',
     time: '10:00 PM – 3:00 AM',
-    venue: 'ĒLA Nightclub',
+    venue: 'ĒLA Lounge',
     address: '222 W Ontario St, River North, Chicago',
     lineup: 'OFFLIST RESIDENT SELECTORS',
     dressCode: 'Upscale Nightlife / Monochrome',
-    price: 'From $20',
     capacity: 50,
     status: 'OPEN',
     ticketUrl: '',
@@ -1453,7 +1530,7 @@ export default function App() {
     description: ''
   });
   const [newArchiveCaption, setNewArchiveCaption] = useState('');
-  const [newArchiveCategory, setNewArchiveCategory] = useState('BOLLYWOOD');
+  const [newArchiveCategory, setNewArchiveCategory] = useState('NIGHTLIFE');
 
   const ogCanvasRef = useRef(null);
   const iconCanvasRef = useRef(null);
@@ -1463,13 +1540,13 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('offlist_events_v4', JSON.stringify(events));
-      localStorage.setItem('offlist_archive_v4', JSON.stringify(archive));
-      localStorage.setItem('offlist_rsvps_v4', JSON.stringify(rsvps));
-      localStorage.setItem('offlist_subs_v4', JSON.stringify(subscribers));
-      localStorage.setItem('offlist_email_v4', JSON.stringify(emailTemplate));
-      localStorage.setItem('offlist_seo_v4', JSON.stringify(seoConfig));
-      localStorage.setItem('offlist_admin_pin_v4', adminPin);
+      localStorage.setItem('offlist_events_v5', JSON.stringify(events));
+      localStorage.setItem('offlist_archive_v5', JSON.stringify(archive));
+      localStorage.setItem('offlist_rsvps_v5', JSON.stringify(rsvps));
+      localStorage.setItem('offlist_subs_v5', JSON.stringify(subscribers));
+      localStorage.setItem('offlist_email_v5', JSON.stringify(emailTemplate));
+      localStorage.setItem('offlist_seo_v5', JSON.stringify(seoConfig));
+      localStorage.setItem('offlist_admin_pin_v5', adminPin);
     } catch {
       // Ignore storage quota issues
     }
@@ -1529,121 +1606,6 @@ export default function App() {
     }, 3000);
   };
 
-  useEffect(() => {
-    const stepMs = (60 / activeDeck.bpm / 4) * 1000;
-    const triggerSynthStep = (step) => {
-      const ctx = audioCtxRef.current;
-      if (!ctx || ctx.state !== 'running') return;
-      const now = ctx.currentTime;
-      const pattern = activeDeck.pattern;
-
-      const isKick =
-        pattern === 'hiphop'
-          ? step === 0 || step === 7 || step === 10
-          : step % 4 === 0;
-      if (isKick) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(135, now);
-        osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-        gain.gain.setValueAtTime(0.28, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.19);
-      }
-
-      const isHat = pattern === 'afro' ? step % 2 === 1 : step % 4 === 2;
-      if (isHat) {
-        const bufferSize = ctx.sampleRate * 0.04;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'highpass';
-        filter.frequency.value = 6500;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start(now);
-      }
-
-      if (step === 0 || step === 8 || (pattern === 'bollywood' && step === 12)) {
-        const sub = ctx.createOscillator();
-        const subGain = ctx.createGain();
-        sub.type = 'triangle';
-        const freq = pattern === 'bollywood' ? 58.27 : pattern === 'hiphop' ? 48.99 : 55.0;
-        sub.frequency.setValueAtTime(freq, now);
-        subGain.gain.setValueAtTime(0.12, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        sub.connect(subGain);
-        subGain.connect(ctx.destination);
-        sub.start(now);
-        sub.stop(now + 0.25);
-      }
-    };
-
-    const intervalId = setInterval(() => {
-      if (document.hidden) return;
-      const step = stepIndexRef.current % 16;
-      stepIndexRef.current += 1;
-
-      if (soundOn) triggerSynthStep(step);
-
-      const isDownbeat = step % 4 === 0;
-      setEqBars((prev) =>
-        prev.map((_, idx) => {
-          const centerWeight = 1 - Math.abs(idx - 11.5) / 14;
-          const base = dropActive ? 68 : isDownbeat ? 46 : 18;
-          const jitter = Math.random() * (dropActive ? 32 : soundOn ? 44 : 28);
-          return Math.min(100, Math.max(10, Math.round((base + jitter) * (0.55 + centerWeight * 0.6))));
-        })
-      );
-    }, stepMs);
-
-    return () => clearInterval(intervalId);
-  }, [activeDeck, soundOn, dropActive]);
-
-  const toggleClubSound = async () => {
-    if (!soundOn) {
-      try {
-        if (!audioCtxRef.current) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          audioCtxRef.current = new AudioCtx();
-        }
-        if (audioCtxRef.current.state === 'suspended') {
-          await audioCtxRef.current.resume();
-        }
-        setSoundOn(true);
-        showToast(`GROOVE LIVE · ${activeDeck.name} (${activeDeck.bpm} BPM)`, activeDeck.color);
-      } catch {
-        showToast('AUDIO UNAVAILABLE IN BROWSER', '#FF2E54');
-      }
-    } else {
-      setSoundOn(false);
-      showToast('CLUB GROOVE MUTED', '#FFFFFF');
-    }
-  };
-
-  const triggerClubDrop = () => {
-    if (dropActive) return;
-    setDropActive(true);
-    showToast(`DROP TRIGGERED · ${activeDeck.bpm} BPM`, activeDeck.color);
-    setTimeout(() => setDropActive(false), 1600);
-  };
-
-  const selectDeckPreset = (preset) => {
-    setActiveDeck(preset);
-    showToast(`DECK SYNCED: ${preset.name} (${preset.bpm} BPM)`, preset.color);
-  };
-
   const featuredEvent = useMemo(
     () => events.find((e) => e.featured) || events[0],
     [events]
@@ -1679,9 +1641,9 @@ export default function App() {
           url: SITE_URL,
           email: OFFICIAL_EMAIL,
           sameAs: [INSTAGRAM_URL],
-          areaServed: [...CHICAGO_DISTRICTS, ...CHICAGOLAND_SUBURBS].map((name) => ({
+          areaServed: CHICAGO_DISTRICTS.map((name) => ({
             '@type': 'Place',
-            name: `${name}, IL`
+            name: `${name}, Chicago, IL`
           }))
         },
         {
@@ -1797,58 +1759,46 @@ export default function App() {
       ctx.fillStyle = '#050505';
       ctx.fillRect(0, 0, 1200, 630);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      for (let x = 24; x < 1200; x += 28) {
-        for (let y = 24; y < 630; y += 28) {
-          ctx.fillRect(x, y, 2, 2);
-        }
-      }
+      // Clean Red Accent Bar Top
+      ctx.fillStyle = BRAND_RED;
+      ctx.fillRect(0, 0, 1200, 10);
 
-      const barColors = ['#FF2E54', '#00E5FF', '#7C3AED', '#FF007A', '#FFB800', '#1D4ED8'];
-      barColors.forEach((col, i) => {
-        ctx.fillStyle = col;
-        ctx.fillRect(i * 200, 0, 200, 10);
-      });
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.strokeStyle = 'rgba(244,239,230,0.22)';
       ctx.lineWidth = 2;
       ctx.strokeRect(42, 42, 1116, 546);
 
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(86, 86, 72, 72);
-      ctx.strokeRect(98, 102, 22, 40);
-      ctx.strokeStyle = '#FF2E54';
+      // Signature Off-White OFFLIST Wordmark + Tilted Red Slash
+      ctx.fillStyle = BRAND_OFFWHITE;
+      ctx.font = '800 116px Syne, sans-serif';
+      ctx.fillText('OFFLIST', 84, 240);
+
+      ctx.strokeStyle = BRAND_RED;
+      ctx.lineWidth = 14;
       ctx.beginPath();
-      ctx.moveTo(130, 142);
-      ctx.lineTo(141, 102);
-      ctx.stroke();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.moveTo(140, 142);
-      ctx.lineTo(151, 102);
+      ctx.moveTo(74, 232);
+      ctx.lineTo(665, 134);
       ctx.stroke();
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 84px Syne, sans-serif';
-      ctx.fillText('OFFLIST PRESENTS', 84, 300);
+      ctx.fillStyle = 'rgba(244,239,230,0.7)';
+      ctx.font = '700 26px monospace';
+      ctx.fillText('PRESENTS  ·  CHICAGO', 88, 294);
 
-      ctx.fillStyle = '#00E5FF';
-      ctx.font = '700 28px monospace';
-      ctx.fillText('BOLLYWOOD NIGHTS · HOUSE · AFRO-HOUSE · HIP-HOP', 86, 360);
+      ctx.fillStyle = BRAND_RED;
+      ctx.font = '700 24px monospace';
+      ctx.fillText('BEYOND THE ORDINARY. OUTSIDE THE EXPECTED.', 88, 370);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.font = '500 24px sans-serif';
-      ctx.fillText('RIVER NORTH · WEST LOOP · GOLD COAST · FULTON MARKET · CHICAGO', 86, 415);
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '500 22px sans-serif';
+      ctx.fillText('PARTIES · BOLLYWOOD · HOUSE · BAR CRAWLS · PRIVATE PLANNING · CHICAGO', 88, 420);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 22px monospace';
-      ctx.fillText('OFFLISTPRESENTS.COM', 86, 530);
+      ctx.fillStyle = BRAND_OFFWHITE;
+      ctx.font = '700 20px monospace';
+      ctx.fillText('OFFLISTPRESENTS.COM', 88, 530);
 
-      ctx.fillStyle = '#FF007A';
+      ctx.fillStyle = BRAND_RED;
       ctx.fillText('@OFFLIST.PRESENTS', 440, 530);
 
-      ctx.fillStyle = '#FFB800';
+      ctx.fillStyle = BRAND_OFFWHITE;
       ctx.fillText('INFO@OFFLISTPRESENTS.COM', 760, 530);
     }
 
@@ -1857,30 +1807,29 @@ export default function App() {
       const ctx = iconCanvas.getContext('2d');
       ctx.fillStyle = '#050505';
       ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 26;
-      ctx.strokeRect(28, 28, 456, 456);
-      ctx.lineWidth = 30;
-      ctx.strokeRect(96, 120, 148, 272);
-      ctx.strokeStyle = '#FF2E54';
-      ctx.lineWidth = 34;
+      ctx.strokeStyle = 'rgba(244,239,230,0.25)';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(20, 20, 472, 472);
+
+      ctx.fillStyle = BRAND_OFFWHITE;
+      ctx.font = '900 112px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('OFFLIST', 256, 260);
+
+      ctx.strokeStyle = BRAND_RED;
+      ctx.lineWidth = 24;
       ctx.beginPath();
-      ctx.moveTo(316, 392);
-      ctx.lineTo(384, 120);
-      ctx.stroke();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 30;
-      ctx.beginPath();
-      ctx.moveTo(382, 392);
-      ctx.lineTo(450, 120);
+      ctx.moveTo(34, 342);
+      ctx.lineTo(478, 170);
       ctx.stroke();
     }
   }, [cmsOpen, cmsUnlocked, cmsTab]);
 
-  const showToast = (msg, color = '#00E5FF') => {
+  const showToast = (msg, color = BRAND_RED) => {
     setToast({ msg, color });
     setTimeout(() => {
-      setToast((prev) => (prev.msg === msg ? { msg: '', color: '#00E5FF' } : prev));
+      setToast((prev) => (prev.msg === msg ? { msg: '', color: BRAND_RED } : prev));
     }, 3200);
   };
 
@@ -1889,7 +1838,7 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const copyText = async (text, toastMsg, color = '#00E5FF') => {
+  const copyText = async (text, toastMsg, color = BRAND_RED) => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -1911,7 +1860,7 @@ export default function App() {
     a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`DOWNLOADED ${filename}`, '#00E5FF');
+    showToast(`DOWNLOADED ${filename}`, BRAND_OFFWHITE);
   };
 
   const downloadQrPng = (value = SITE_URL, filename = 'offlist-website-qr.png') => {
@@ -1939,7 +1888,7 @@ export default function App() {
     a.href = canvas.toDataURL('image/png');
     a.download = filename;
     a.click();
-    showToast(`DOWNLOADED ${filename}`, '#1D4ED8');
+    showToast(`DOWNLOADED ${filename}`, BRAND_RED);
   };
 
   const downloadCanvasPng = (canvas, filename, targetSize = null) => {
@@ -1956,7 +1905,7 @@ export default function App() {
     a.href = dataUrl;
     a.download = filename;
     a.click();
-    showToast(`DOWNLOADED ${filename}`, '#00E5FF');
+    showToast(`DOWNLOADED ${filename}`, BRAND_OFFWHITE);
   };
 
   const openRsvp = (eventTitle) => {
@@ -1971,8 +1920,8 @@ export default function App() {
   };
 
   const handleShareEvent = (ev) => {
-    const text = `OFFLIST PRESENTS: ${ev.title} — ${ev.date} (${ev.time}) @ ${ev.venue} (${ev.district}). Priority RSVP: ${SITE_URL}`;
-    copyText(text, 'GROUP CHAT INVITE COPIED', '#00E5FF');
+    const text = `OFFLIST PRESENTS: ${ev.title} — ${ev.date} (${ev.time}) @ ${ev.venue} (${ev.district}, Chicago). Priority RSVP: ${SITE_URL}`;
+    copyText(text, 'GROUP CHAT INVITE COPIED', BRAND_RED);
     setCopiedId(ev.id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -2024,7 +1973,7 @@ export default function App() {
 
     setGeneratedPass(record);
     setRsvpSubmitting(false);
-    showToast(`PRIORITY PASS ${passCode} GENERATED`, '#FF2E54');
+    showToast(`PRIORITY PASS ${passCode} GENERATED`, BRAND_RED);
   };
 
   const handleSubscribe = async (e) => {
@@ -2052,36 +2001,43 @@ export default function App() {
     ]);
     setSubConfirmed(true);
     setSubEmail('');
-    showToast('ADDED TO THE DROP LIST', '#1D4ED8');
+    showToast('ADDED TO THE LIST', BRAND_RED);
   };
 
-  const vipEstimate = useMemo(() => {
-    const base =
-      vipForm.tier === 'MEZZANINE SKYBOX'
-        ? 1800
-        : vipForm.tier === 'DJ BOOTH STAGE'
-          ? 1250
-          : 750;
-    const perGuest = Math.max(0, vipForm.guests - 6) * 110;
-    const low = Math.round((base + perGuest) / 50) * 50;
-    const high = Math.round((low * 1.35) / 50) * 50;
-    return `$${low.toLocaleString()} – $${high.toLocaleString()}`;
-  }, [vipForm.guests, vipForm.tier]);
+  const handleSelectPackage = (pkgTitle) => {
+    setConciergeForm((prev) => ({ ...prev, packageName: pkgTitle }));
+    showToast(`SELECTED: ${pkgTitle}`, BRAND_RED);
+    scrollTo('inquire');
+  };
 
-  const buildVipSummary = () =>
+  const handleToggleAddOn = (addOnTitle) => {
+    setConciergeForm((prev) => {
+      const exists = prev.addOns.includes(addOnTitle);
+      const next = exists
+        ? prev.addOns.filter((item) => item !== addOnTitle)
+        : [...prev.addOns, addOnTitle];
+      return { ...prev, addOns: next };
+    });
+  };
+
+  const buildConciergeSummary = () =>
     [
-      `OFFLIST PRESENTS — VIP TABLE & BOTTLE SERVICE INQUIRY`,
-      `District: ${vipForm.district}`,
-      `Sound Vibe: ${vipForm.vibe}`,
-      `Group Size: ${vipForm.guests} Guests`,
-      `Table Tier: ${vipForm.tier} (Est. ${vipEstimate})`,
-      `Name: ${vipForm.name || 'Guest'}`,
-      `Contact: ${vipForm.contact || 'Provided on reply'}`
+      `OFFLIST PRESENTS — CHICAGO INQUIRY`,
+      `Package / Service: ${conciergeForm.packageName}`,
+      `Add-Ons: ${conciergeForm.addOns.length ? conciergeForm.addOns.join(', ') : 'None selected'}`,
+      `Chicago District: ${conciergeForm.district}`,
+      `Estimated Group Size: ${conciergeForm.guests} Guests`,
+      `Target Date: ${conciergeForm.eventDate || 'Flexible'}`,
+      `Name: ${conciergeForm.name || 'Guest'}`,
+      `Contact: ${conciergeForm.contact || 'Provided on reply'}`,
+      `Notes: ${conciergeForm.notes || 'Requesting custom availability & pricing.'}`
     ].join('\n');
 
-  const handleVipEmail = () => {
-    const subject = encodeURIComponent(`VIP Table Inquiry — ${vipForm.district} (${vipForm.vibe})`);
-    const body = encodeURIComponent(buildVipSummary());
+  const handleConciergeEmail = () => {
+    const subject = encodeURIComponent(
+      `OFFLIST Inquiry — ${conciergeForm.packageName} (${conciergeForm.district}, Chicago)`
+    );
+    const body = encodeURIComponent(buildConciergeSummary());
     window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${body}`;
   };
 
@@ -2090,7 +2046,7 @@ export default function App() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       setEventDraft((prev) => ({ ...prev, bannerUrl: ev.target.result }));
-      showToast('BANNER LOADED', '#00E5FF');
+      showToast('BANNER LOADED', BRAND_RED);
     };
     reader.readAsDataURL(file);
   };
@@ -2115,7 +2071,7 @@ export default function App() {
       reader.readAsDataURL(file);
     });
     setNewArchiveCaption('');
-    showToast(`ADDED ${files.length} PHOTO(S) TO ARCHIVE`, '#FF007A');
+    showToast(`ADDED ${files.length} PHOTO(S) TO ARCHIVE`, BRAND_RED);
   };
 
   const handleSaveEvent = (e) => {
@@ -2127,7 +2083,7 @@ export default function App() {
         prev.map((ev) => (ev.id === editingEventId ? { ...ev, ...eventDraft } : ev))
       );
       setEditingEventId(null);
-      showToast('EVENT UPDATED', '#00E5FF');
+      showToast('EVENT UPDATED', BRAND_RED);
     } else {
       const newEv = {
         ...eventDraft,
@@ -2139,21 +2095,20 @@ export default function App() {
           'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=85'
       };
       setEvents((prev) => [newEv, ...prev]);
-      showToast('NEW EVENT PUBLISHED', '#00E5FF');
+      showToast('NEW EVENT PUBLISHED', BRAND_RED);
     }
 
     setEventDraft({
       title: '',
-      genre: 'BOLLYWOOD',
-      genreLabel: 'Bollywood · Punjabi · Desi House',
+      genre: 'HOUSE',
+      genreLabel: 'House · Late Night',
       district: 'River North',
       date: 'Sat, Jan 16, 2027',
       time: '10:00 PM – 3:00 AM',
-      venue: 'ĒLA Nightclub',
+      venue: 'ĒLA Lounge',
       address: '222 W Ontario St, River North, Chicago',
       lineup: 'OFFLIST RESIDENT SELECTORS',
       dressCode: 'Upscale Nightlife / Monochrome',
-      price: 'From $20',
       capacity: 50,
       status: 'OPEN',
       ticketUrl: '',
@@ -2219,33 +2174,17 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF2E54] selection:text-white overflow-x-hidden relative font-body pb-16 sm:pb-0">
-      {/* GPU-Optimized Volumetric DJ Lighting Rig & Laser Canvas */}
-      <DJLightingCanvas
-        accentColor={activeDeck.color}
-        bpm={activeDeck.bpm}
-        scene={lightingScene}
-        dropActive={dropActive}
-      />
+    <div className="min-h-screen bg-[#050505] text-[#F4EFE6] selection:bg-[#E11D2E] selection:text-white overflow-x-hidden relative font-body pb-24 sm:pb-0">
+      {/* GPU-Optimized Volumetric Red & White Club Lighting Canvas */}
+      <AmbientClubLightingCanvas />
 
-      {/* Smooth Non-Seizure Drop Shockwave Overlay */}
-      {dropActive && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-500"
-          style={{
-            background: `radial-gradient(circle at 50% 30%, ${activeDeck.color}33, transparent 70%)`
-          }}
-        />
-      )}
-
-      {/* $10K Agency Global Layers: 35mm Club Film Grain + Color-Morphing Laser + Reticle Cursor */}
+      {/* Global Luxury Layers: 35mm Club Film Grain + Top Progress Laser + Reticle Cursor */}
       <div className="film-grain-overlay" aria-hidden="true" />
       <ScrollAccentLaser />
       <CustomClubCursor />
 
       {/* ====================================================================
-          TYPOGRAPHY, MICRO-TEXTURES & REDUCED-MOTION STYLES
+          TYPOGRAPHY, FLUID GLASSMORPHISM & MOBILE-FIRST MOTION STYLES
       ==================================================================== */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap');
@@ -2260,13 +2199,14 @@ export default function App() {
         .font-body { font-family: 'Space Grotesk', sans-serif; }
         .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
-        .bg-dot-dark {
-          background-image: radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px);
-          background-size: 24px 24px;
-        }
-        .bg-dot-light {
-          background-image: radial-gradient(rgba(5,5,5,0.12) 1px, transparent 1px);
-          background-size: 22px 22px;
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-panel {
+          background: linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%);
+          backdrop-filter: blur(22px);
+          -webkit-backdrop-filter: blur(22px);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 60px rgba(0,0,0,0.45);
         }
 
         .film-grain-overlay {
@@ -2274,22 +2214,8 @@ export default function App() {
           inset: 0;
           pointer-events: none;
           z-index: 60;
-          opacity: 0.032;
+          opacity: 0.03;
           background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-
-        .specular-hairline {
-          position: relative;
-        }
-        .specular-hairline::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 12%;
-          right: 12%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-          pointer-events: none;
         }
 
         @property --beam-angle {
@@ -2307,54 +2233,32 @@ export default function App() {
         .border-beam-card::before {
           content: "";
           position: absolute;
-          inset: -2px;
+          inset: -1.5px;
+          border-radius: inherit;
           z-index: -1;
           background: conic-gradient(
             from var(--beam-angle),
             transparent 0deg 275deg,
-            var(--beam-color, #FF2E54) 320deg,
-            #FFFFFF 348deg,
+            var(--beam-color, #E11D2E) 320deg,
+            #F4EFE6 348deg,
             transparent 360deg
           );
-          animation: spinBeam 4.8s linear infinite;
+          animation: spinBeam 5.4s linear infinite;
+          opacity: 0.85;
         }
 
-        @keyframes rgbPulse {
-          0%, 100% {
-            text-shadow: 0 0 0 transparent, 0 0 0 transparent;
-            transform: translate3d(0, 0, 0);
-          }
-          25% {
-            text-shadow: -3px 0 0 #FF2E54, 3px 0 0 #00E5FF;
-            transform: translate3d(1px, -1px, 0);
-          }
-          50% {
-            text-shadow: 2px 0 0 #FF007A, -2px 0 0 #00E5FF;
-            transform: translate3d(-1px, 1px, 0);
-          }
-          75% {
-            text-shadow: -2px 0 0 #FFB800, 2px 0 0 #7C3AED;
-            transform: translate3d(0, 0, 0);
-          }
-        }
-        .rgb-drop-active {
-          animation: rgbPulse 260ms steps(2) 5;
-        }
-
-        @keyframes shutterOpen {
+        @keyframes sheetUp {
           0% {
-            clip-path: inset(48% 0 48% 0);
-            opacity: 0.45;
-            transform: scale(0.98);
+            opacity: 0;
+            transform: translate3d(0, 32px, 0) scale(0.98);
           }
           100% {
-            clip-path: inset(0% 0 0% 0);
             opacity: 1;
-            transform: scale(1);
+            transform: translate3d(0, 0, 0) scale(1);
           }
         }
-        .modal-shutter {
-          animation: shutterOpen 440ms var(--ease-expo-out) forwards;
+        .modal-sheet {
+          animation: sheetUp 420ms var(--ease-expo-out) forwards;
         }
 
         @keyframes flapTick {
@@ -2379,17 +2283,15 @@ export default function App() {
         .animate-marquee {
           display: flex;
           width: max-content;
-          animation: marqueeRun 28s linear infinite;
+          animation: marqueeRun 32s linear infinite;
         }
-        .animate-marquee:hover { animation-play-state: paused; }
-
-        @keyframes cdjSpin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+        .animate-marquee-slow {
+          display: flex;
+          width: max-content;
+          animation: marqueeRun 42s linear infinite;
         }
-        .animate-cdj-spin {
-          animation: cdjSpin 18s linear infinite;
-        }
+        .animate-marquee:hover,
+        .animate-marquee-slow:hover { animation-play-state: paused; }
 
         @keyframes holoSheen {
           0% { background-position: 0% 50%; }
@@ -2397,14 +2299,14 @@ export default function App() {
           100% { background-position: 0% 50%; }
         }
         .holo-border {
-          background: linear-gradient(125deg, #FF2E54, #00E5FF, #7C3AED, #FFB800, #FF007A);
+          background: linear-gradient(125deg, #E11D2E, #F4EFE6, #050505, #E11D2E, #FFFFFF);
           background-size: 300% 300%;
           animation: holoSheen 5s ease infinite;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .animate-marquee, .holo-border, .animate-ping, .animate-cdj-spin,
-          .border-beam-card::before, .rgb-drop-active, .modal-shutter, .flap-tick {
+          .animate-marquee, .animate-marquee-slow, .holo-border, .animate-ping,
+          .border-beam-card::before, .modal-sheet, .flap-tick {
             animation: none !important;
           }
           html { scroll-behavior: auto; }
@@ -2414,251 +2316,241 @@ export default function App() {
       {/* Accessible Skip-to-Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:font-mono-tech focus:text-xs focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#F4EFE6] focus:text-[#050505] focus:font-mono-tech focus:text-xs focus:font-bold"
       >
         SKIP TO MAIN CONTENT
       </a>
 
       {/* ====================================================================
-          HEADER & PRIMARY NAVIGATION
+          FLOATING DYNAMIC-ISLAND GLASS HEADER (MOBILE-FIRST PILL DOCK)
       ==================================================================== */}
-      <header className="fixed top-0 inset-x-0 z-40 bg-[#050505]/90 backdrop-blur-xl border-b border-white/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <a href="#main-content" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E54]">
-            <OfflistLogoMark className="w-8 h-8 transition-transform group-hover:scale-105" />
-            <div className="leading-none">
-              <div className="font-display font-extrabold text-base sm:text-lg tracking-tight uppercase">
-                OFFLIST PRESENTS
-              </div>
-              <div className="font-mono-tech text-[9px] tracking-[0.25em] text-white/55">
-                CHICAGO NIGHTLIFE
-              </div>
-            </div>
-          </a>
-
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-            {[
-              { label: 'DROPS', id: 'drops', hover: 'hover:text-[#00E5FF]' },
-              { label: 'SOUND & CLUBS', id: 'circuit', hover: 'hover:text-[#7C3AED]' },
-              { label: 'ARCHIVE', id: 'archive', hover: 'hover:text-[#FF007A]' },
-              { label: 'VIP TABLES', id: 'vip', hover: 'hover:text-[#FFB800]' },
-              { label: 'DROP LIST', id: 'drop-list', hover: 'hover:text-white' }
-            ].map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollTo(link.id)}
-                className={`font-mono-tech text-[11px] tracking-[0.2em] text-white/75 ${link.hover} transition-colors cursor-pointer focus-visible:outline-none focus-visible:underline`}
-              >
-                <ScrambleText text={link.label} />
-              </button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setQrModalOpen(true)}
-              data-cursor="SCAN QR"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/25 hover:border-white text-white font-mono-tech text-[11px] tracking-wider transition-colors cursor-pointer"
-              aria-label="Open Website QR Pass"
-            >
-              <QrCode className="w-3.5 h-3.5" />
-              QR PASS
-            </button>
-
+      <header className="fixed top-3 sm:top-4 inset-x-3 sm:inset-x-6 z-40 pointer-events-none">
+        <div className="max-w-6xl mx-auto pointer-events-auto">
+          <div className="rounded-full bg-[#0A0A0D]/75 backdrop-blur-2xl border border-white/[0.12] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-3 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
             <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="FOLLOW"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/25 hover:border-[#FF007A] hover:text-[#FF007A] font-mono-tech text-[11px] tracking-wider transition-colors"
+              href="#main-content"
+              className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2E] rounded-full pl-1"
+              aria-label="OFFLIST PRESENTS Home"
             >
-              <Instagram className="w-3.5 h-3.5" />
-              {INSTAGRAM_HANDLE}
+              <OfflistWordmark className="h-6 sm:h-7 w-auto transition-transform group-hover:scale-[1.02]" />
             </a>
 
-            <MagneticButton
-              onClick={() => openRsvp(featuredEvent?.title)}
-              data-cursor="RSVP"
-              className="px-4 py-1.5 bg-[#FF2E54] text-white hover:bg-white hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-[0.18em] uppercase transition-colors cursor-pointer"
-            >
-              RSVP
-            </MagneticButton>
+            <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+              {[
+                { label: 'EVENTS', id: 'drops' },
+                { label: 'WHAT WE DO', id: 'what-we-do' },
+                { label: 'PACKAGES', id: 'packages' },
+                { label: 'ARCHIVE', id: 'archive' },
+                { label: 'ABOUT', id: 'about' },
+                { label: 'LIST', id: 'drop-list' }
+              ].map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollTo(link.id)}
+                  className="px-3.5 py-2 rounded-full font-mono-tech text-[11px] tracking-[0.16em] text-[#F4EFE6]/75 hover:text-[#F4EFE6] hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-none"
+                >
+                  <ScrambleText text={link.label} />
+                </button>
+              ))}
+            </nav>
 
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 border border-white/25 text-white cursor-pointer"
-              aria-label="Toggle Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setQrModalOpen(true)}
+                data-cursor="SCAN QR"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[#F4EFE6] font-mono-tech text-[11px] tracking-wider transition-colors cursor-pointer"
+                aria-label="Open Website QR Pass"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">QR</span>
+              </button>
 
-        {mobileMenuOpen && (
-          <nav aria-label="Mobile" className="lg:hidden bg-[#050505] border-t border-white/15 px-4 py-4 space-y-2">
-            {[
-              { label: 'UPCOMING DROPS', id: 'drops' },
-              { label: 'CHICAGO SOUND & CIRCUIT', id: 'circuit' },
-              { label: 'VISUAL ARCHIVE', id: 'archive' },
-              { label: 'VIP BOTTLE SERVICE', id: 'vip' },
-              { label: 'PRIORITY DROP LIST', id: 'drop-list' }
-            ].map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollTo(link.id)}
-                className="w-full text-left px-3 py-2.5 border border-white/15 font-mono-tech text-xs tracking-widest uppercase hover:bg-white hover:text-[#050505] transition-colors"
-              >
-                {link.label}
-              </button>
-            ))}
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setQrModalOpen(true);
-                }}
-                className="py-3 border border-white/30 font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
-              >
-                <QrCode className="w-3.5 h-3.5" /> QR PASS
-              </button>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 bg-[#FF007A] text-white font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
+                data-cursor="FOLLOW"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-[#F4EFE6]/85 hover:text-[#E11D2E] font-mono-tech text-[11px] tracking-wider transition-colors"
               >
-                <Instagram className="w-3.5 h-3.5" /> INSTAGRAM
+                <Instagram className="w-3.5 h-3.5" />
+                {INSTAGRAM_HANDLE}
               </a>
+
+              <MagneticButton
+                onClick={() => openRsvp(featuredEvent?.title)}
+                data-cursor="RSVP"
+                className="px-4 sm:px-5 py-2 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer shadow-[0_6px_24px_rgba(225,29,46,0.4)]"
+              >
+                RSVP
+              </MagneticButton>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="lg:hidden w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-[#F4EFE6] cursor-pointer"
+                aria-label="Toggle Navigation Menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
             </div>
-          </nav>
-        )}
+          </div>
+
+          {mobileMenuOpen && (
+            <nav
+              aria-label="Mobile"
+              className="lg:hidden mt-2.5 rounded-[28px] bg-[#0B0B0F]/95 backdrop-blur-2xl border border-white/[0.12] p-4 space-y-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] modal-sheet"
+            >
+              {[
+                { label: 'UPCOMING EVENTS', id: 'drops' },
+                { label: 'WHAT WE DO', id: 'what-we-do' },
+                { label: 'PACKAGES & ADD-ONS', id: 'packages' },
+                { label: 'PAST EVENTS ARCHIVE', id: 'archive' },
+                { label: 'WHO WE ARE', id: 'about' },
+                { label: 'GET ON THE LIST', id: 'drop-list' }
+              ].map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollTo(link.id)}
+                  className="w-full text-left px-4 py-3 rounded-2xl font-mono-tech text-xs tracking-widest uppercase text-[#F4EFE6]/90 hover:bg-white/[0.08] transition-colors flex items-center justify-between"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#E11D2E]" />
+                </button>
+              ))}
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setQrModalOpen(true);
+                  }}
+                  className="py-3 rounded-full bg-white/[0.07] border border-white/[0.12] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
+                >
+                  <QrCode className="w-3.5 h-3.5" /> QR PASS
+                </button>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3 rounded-full bg-[#E11D2E] text-white font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
+                >
+                  <Instagram className="w-3.5 h-3.5" /> INSTAGRAM
+                </a>
+              </div>
+            </nav>
+          )}
+        </div>
       </header>
 
       {/* ====================================================================
-          MAIN CONTENT
+          MAIN CONTENT — FLUID EDGE-TO-EDGE MOBILE-FIRST FLOW
       ==================================================================== */}
-      <main id="main-content" className="pt-16 relative z-10">
+      <main id="main-content" className="pt-20 sm:pt-24 relative z-10">
         {/* ==================================================================
-            SECTION 1: HERO — PURE OBSIDIAN (#050505) + CLEAN VOLUMETRIC BEAMS
+            SECTION 1: UNBOXED ATMOSPHERIC HERO (MOBILE-FIRST)
         ================================================================== */}
         <section
           aria-labelledby="hero-heading"
-          className="relative min-h-[88vh] bg-transparent border-b border-white/15 flex flex-col justify-between overflow-hidden"
+          className="relative min-h-[88vh] bg-transparent flex flex-col justify-between overflow-hidden"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 top-10 w-[440px] h-[440px] sm:w-[540px] sm:h-[540px] opacity-[0.06] animate-cdj-spin"
-          >
-            <svg viewBox="0 0 400 400" fill="none" className="w-full h-full">
-              <circle cx="200" cy="200" r="190" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="8 6" />
-              <circle cx="200" cy="200" r="155" stroke="#FFFFFF" strokeWidth="1" />
-              <circle cx="200" cy="200" r="118" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 9" />
-              <circle cx="200" cy="200" r="78" stroke="#FFFFFF" strokeWidth="1.5" />
-              <line x1="200" y1="10" x2="200" y2="55" stroke="#FFFFFF" strokeWidth="2" />
-              <line x1="200" y1="345" x2="200" y2="390" stroke="#FFFFFF" strokeWidth="2" />
-            </svg>
-          </div>
-
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-12 sm:pt-16 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-12 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
             <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 mb-6">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#FF2E54] text-white font-mono-tech text-[11px] font-bold tracking-[0.2em] uppercase">
+              <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E11D2E]/15 border border-[#E11D2E]/40 text-[#F4EFE6] font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase backdrop-blur-md">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E11D2E] opacity-85" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E11D2E]" />
                   </span>
-                  NEXT FLAGSHIP DROP · {featuredEvent?.status || 'ALMOST FULL'}
+                  CHICAGO NIGHTLIFE &amp; PRODUCTION
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-black/80 border border-white/25 font-mono-tech text-[10px] tracking-[0.2em] text-white/85 uppercase">
-                  <Radio className="w-3 h-3 text-[#FF2E54]" />
-                  DOORS 10PM // LIVE DECKS · {activeDeck.bpm} BPM
-                </div>
-                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 bg-black/60 border border-white/15 font-mono-tech text-[10px] tracking-[0.18em] text-white/60 uppercase">
-                  CHICAGO 41.8781° N · 21+
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 font-mono-tech text-[10px] tracking-[0.16em] text-[#F4EFE6]/65 uppercase">
+                  41.8781° N · 21+
                 </div>
               </div>
 
-              <h1
-                id="hero-heading"
-                className={`font-display font-extrabold text-5xl sm:text-7xl xl:text-[5.7rem] leading-[0.88] tracking-[-0.04em] uppercase ${
-                  dropActive ? 'rgb-drop-active' : ''
-                }`}
-              >
-                OFFLIST
-                <span className="block text-transparent [-webkit-text-stroke:2px_#FFFFFF]">
-                  PRESENTS
-                </span>
+              <h1 id="hero-heading" className="sr-only">
+                OFFLIST PRESENTS — Chicago Nightlife, Entertainment &amp; Event Production
               </h1>
 
-              <p className="mt-6 max-w-xl text-white/75 text-base sm:text-lg leading-relaxed">
-                Chicago’s premier multi-venue nightlife collective. Flagship{' '}
-                <strong className="text-white">Bollywood &amp; Desi Nights</strong>,{' '}
-                <strong className="text-white">House</strong>,{' '}
-                <strong className="text-white">Afro-House</strong>, and{' '}
-                <strong className="text-white">Hip-Hop</strong> takeovers across the city’s top
-                nightclubs.
+              {/* Monumental Edge-to-Edge Signature Tilted-Slash OFFLIST Display */}
+              <div className="relative inline-block max-w-full">
+                <div className="font-display font-extrabold text-[clamp(3.6rem,17vw,7.4rem)] leading-[0.84] tracking-[-0.045em] uppercase text-[#F4EFE6]">
+                  OFFLIST
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[-2%] right-[-2%] top-[44%] h-[6px] sm:h-[10px] rounded-full bg-[#E11D2E] -rotate-[9deg] shadow-[0_0_28px_rgba(225,29,46,0.6)]"
+                />
+              </div>
+              <div className="mt-2 font-display font-extrabold text-[clamp(1.75rem,7.5vw,3.9rem)] leading-[0.95] tracking-[-0.03em] uppercase text-transparent [-webkit-text-stroke:1.4px_rgba(244,239,230,0.85)]">
+                PRESENTS · CHICAGO
+              </div>
+
+              <p className="mt-5 sm:mt-6 max-w-xl text-[#F4EFE6]/78 text-[15px] sm:text-lg leading-relaxed">
+                Beyond the ordinary. Outside the expected. We curate unforgettable Chicago
+                experiences—from exclusive parties, Bollywood nights, and House sessions to
+                citywide bar crawls and private venue takeovers.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3">
                 <MagneticButton
                   onClick={() => openRsvp(featuredEvent?.title)}
                   data-cursor="LOCK PASS"
-                  className="px-7 py-4 bg-[#FF2E54] text-white hover:bg-white hover:text-[#050505] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.18em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_12px_34px_rgba(225,29,46,0.38)]"
                 >
                   RSVP PRIORITY LIST <ArrowUpRight className="w-4 h-4" />
                 </MagneticButton>
                 <MagneticButton
-                  onClick={() => scrollTo('drops')}
-                  data-cursor="EXPLORE"
-                  className="px-7 py-4 bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#050505] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.18em] uppercase transition-colors cursor-pointer"
+                  onClick={() => scrollTo('packages')}
+                  data-cursor="BOOK"
+                  className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/[0.06] hover:bg-[#F4EFE6] text-[#F4EFE6] hover:text-[#050505] border border-white/15 backdrop-blur-md font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer"
                 >
-                  EXPLORE DROPS
+                  CELEBRATE WITH US
                 </MagneticButton>
               </div>
             </div>
 
+            {/* Frameless Floating Glass Featured Event Poster */}
             {featuredEvent && (
               <div className="lg:col-span-5">
                 <SpecularCard
-                  accent="#FF2E54"
-                  data-cursor="FLAGSHIP"
-                  className="border-beam-card"
-                  style={{ '--beam-color': '#FF2E54' }}
+                  accent={BRAND_RED}
+                  data-cursor="FEATURED"
+                  className="border-beam-card rounded-[32px]"
+                  style={{ '--beam-color': BRAND_RED }}
                 >
-                  <article className="bg-[#0B0B0D] border border-white/25 specular-hairline group overflow-hidden">
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-white/20 bg-[#050507]">
+                  <article className="rounded-[32px] bg-[#0A0A0D] overflow-hidden group relative shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
+                    <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#050507]">
                       <ClubImage
                         src={featuredEvent.bannerUrl}
                         alt={featuredEvent.title}
                         fallbackIndex={0}
-                        accent="#FF2E54"
+                        accent={BRAND_RED}
                         width="1200"
                         height="750"
                         fetchpriority="high"
-                        className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                        className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/30 to-transparent" />
-                      <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-1 bg-[#FF2E54] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0D] via-[#0A0A0D]/35 to-transparent" />
+                      <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase shadow-lg">
                           {featuredEvent.status}
                         </span>
-                        <span className="px-2.5 py-1 bg-black/85 border border-white/25 font-mono-tech text-[10px] tracking-widest uppercase">
+                        <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] tracking-widest uppercase text-[#F4EFE6]">
                           {featuredEvent.district}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-5 sm:p-6">
-                      <div className="font-mono-tech text-[10px] tracking-[0.2em] text-white/60 uppercase">
-                        {featuredEvent.date} · {featuredEvent.time}
+                    <div className="px-5 sm:px-6 pb-6 -mt-8 relative z-10">
+                      <div className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E11D2E] uppercase">
+                        {featuredEvent.date} · {featuredEvent.time} · 21+
                       </div>
-                      <h2 className="mt-1.5 font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
+                      <h2 className="mt-1 font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#F4EFE6]">
                         {featuredEvent.title}
                       </h2>
-                      <div className="mt-2 flex items-center gap-2 font-mono-tech text-xs text-white/80">
-                        <MapPin className="w-3.5 h-3.5 text-[#FF2E54] shrink-0" />
+                      <div className="mt-1.5 flex items-center gap-2 font-mono-tech text-xs text-[#F4EFE6]/75">
+                        <MapPin className="w-3.5 h-3.5 text-[#E11D2E] shrink-0" />
                         <span>
                           {featuredEvent.venue} · {featuredEvent.district}
                         </span>
@@ -2671,22 +2563,22 @@ export default function App() {
                           { label: 'MIN', val: countdown.m },
                           { label: 'SEC', val: countdown.s }
                         ].map((u) => (
-                          <SplitFlapDigit key={u.label} val={u.val} label={u.label} accent="#FF2E54" />
+                          <SplitFlapDigit key={u.label} val={u.val} label={u.label} accent={BRAND_RED} />
                         ))}
                       </div>
 
                       <div className="mt-5 grid grid-cols-2 gap-2.5">
                         <button
                           onClick={() => openRsvp(featuredEvent.title)}
-                          className="py-3 px-3 bg-[#FF2E54] text-white hover:bg-white hover:text-[#050505] active:scale-[0.97] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-all cursor-pointer"
+                          className="py-3.5 px-3 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] active:scale-[0.97] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-all cursor-pointer"
                         >
                           PRIORITY RSVP
                         </button>
                         <button
                           onClick={() => setDetailEvent(featuredEvent)}
-                          className="py-3 px-3 border border-white text-white hover:bg-white hover:text-[#050505] active:scale-[0.97] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-all cursor-pointer"
+                          className="py-3.5 px-3 rounded-full bg-white/[0.07] hover:bg-[#F4EFE6] text-[#F4EFE6] hover:text-[#050505] border border-white/[0.12] active:scale-[0.97] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-all cursor-pointer"
                         >
-                          EVENT DETAILS
+                          DETAILS
                         </button>
                       </div>
                     </div>
@@ -2696,40 +2588,18 @@ export default function App() {
             )}
           </div>
 
-          <div
-            aria-hidden="true"
-            className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-end gap-1 h-11 relative z-10"
-          >
-            {eqBars.map((val, idx) => (
-              <div
-                key={idx}
-                className="flex-1 transition-all duration-150"
-                style={{
-                  height: `${Math.max(12, val)}%`,
-                  backgroundColor:
-                    lightingScene === 'PURE B&W'
-                      ? idx % 2 === 0
-                        ? '#FFFFFF'
-                        : 'rgba(255,255,255,0.35)'
-                      : idx % 3 === 0
-                        ? activeDeck.color
-                        : 'rgba(255,255,255,0.4)'
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="w-full border-t border-white/20 bg-white text-[#050505] py-2.5 overflow-hidden select-none">
-            <div className="animate-marquee">
+          {/* Seamless Floating Pill Marquee Ribbon (No Hard Box Bar) */}
+          <div className="w-full py-5 overflow-hidden select-none">
+            <div className="animate-marquee flex items-center gap-3">
               {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center shrink-0">
+                <div key={dup} className="flex items-center gap-3 shrink-0 pr-3">
                   {MARQUEE_ITEMS.map((item, i) => (
                     <span
                       key={`${dup}-${i}`}
-                      className="inline-flex items-center font-mono-tech text-xs font-bold tracking-[0.22em] uppercase"
+                      className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 font-mono-tech text-[11px] tracking-[0.2em] text-[#F4EFE6]/80 uppercase"
                     >
-                      <span>{item}</span>
-                      <span className="mx-5 text-[#FF2E54]">•</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E11D2E]" />
+                      {item}
                     </span>
                   ))}
                 </div>
@@ -2739,31 +2609,36 @@ export default function App() {
         </section>
 
         {/* ==================================================================
-            SECTION 2: UPCOMING DROPS — VOID BLACK (#070709) + ELECTRIC CYAN (#00E5FF)
+            SECTION 2: UPCOMING EVENTS — MOBILE SNAP CAROUSEL + FRAMELESS POSTERS
         ================================================================== */}
         <section
           id="drops"
           aria-labelledby="drops-heading"
-          className="bg-[#070709]/85 border-b border-white/15 py-20 sm:py-24 scroll-mt-16"
+          className="py-16 sm:py-24 scroll-mt-20"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
               <div>
-                <p className="font-mono-tech text-xs tracking-[0.25em] text-[#00E5FF] uppercase mb-2">
-                  UPCOMING CALENDAR
+                <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase mb-2">
+                  CHICAGO CALENDAR
                 </p>
                 <MaskedReveal>
                   <h2
                     id="drops-heading"
-                    className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight uppercase"
+                    className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase text-[#F4EFE6]"
                   >
-                    UPCOMING DROPS
+                    UPCOMING EVENTS
                   </h2>
                 </MaskedReveal>
               </div>
 
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter events by genre">
-                {['ALL', 'BOLLYWOOD', 'HOUSE & AFRO', 'HIP-HOP', 'ALL-ACCESS'].map((tab) => {
+              {/* Mobile-First Horizontally Scrollable Pill Filter Tabs */}
+              <div
+                className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-1"
+                role="tablist"
+                aria-label="Filter events by vibe"
+              >
+                {['ALL', 'HOUSE', 'BOLLYWOOD', 'BAR CRAWLS', 'HIP-HOP'].map((tab) => {
                   const active = activeFilter === tab;
                   return (
                     <button
@@ -2771,10 +2646,10 @@ export default function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveFilter(tab)}
-                      className={`px-4 py-2 font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase border transition-colors cursor-pointer ${
+                      className={`shrink-0 px-4 py-2 rounded-full font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#00E5FF] text-[#050505] border-[#00E5FF]'
-                          : 'bg-[#050505] text-white border-white/25 hover:border-[#00E5FF]'
+                          ? 'bg-[#E11D2E] text-white shadow-[0_6px_20px_rgba(225,29,46,0.4)]'
+                          : 'bg-white/[0.05] text-[#F4EFE6]/80 border border-white/10 hover:bg-white/[0.12]'
                       }`}
                     >
                       {tab}
@@ -2784,68 +2659,68 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="md:hidden flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] text-[#F4EFE6]/45 uppercase mb-3">
+              <span>{filteredEvents.length} CHICAGO NIGHTS</span>
+              <span>SWIPE TO EXPLORE →</span>
+            </div>
+
+            {/* Mobile: Native Snap-Scroll Deck | Desktop: Fluid 2-Col Editorial Grid */}
+            <div className="flex md:grid md:grid-cols-2 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0 no-scrollbar">
               {filteredEvents.map((ev, evIdx) => (
                 <article
                   key={ev.id}
-                  data-cursor="DROP"
-                  className="group relative specular-hairline bg-[#0B0B0D]/95 border border-white/20 hover:border-[#00E5FF] transition-colors flex flex-col justify-between overflow-hidden"
+                  data-cursor="EVENT"
+                  className="w-[86vw] sm:w-[70vw] md:w-auto shrink-0 snap-center group relative rounded-[30px] glass-panel border border-white/10 hover:border-[#E11D2E]/60 transition-all duration-300 flex flex-col justify-between overflow-hidden"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out z-10"
-                    style={{
-                      background:
-                        'linear-gradient(115deg, transparent 35%, rgba(0,229,255,0.16) 50%, transparent 65%)'
-                    }}
-                  />
                   <div>
-                    <div className="relative aspect-[16/9] overflow-hidden border-b border-white/15 bg-[#050507]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#050507]">
                       <ClubImage
                         src={ev.bannerUrl}
                         alt={ev.title}
                         fallbackIndex={evIdx}
-                        accent="#00E5FF"
+                        accent={BRAND_RED}
                         width="1200"
-                        height="675"
+                        height="750"
                         decoding="async"
-                        className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                        className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-black/20 to-transparent" />
-                      <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                        <span className="px-2.5 py-1 bg-[#00E5FF] text-[#050505] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
-                          {ev.genre}
-                        </span>
-                        <span className="px-2.5 py-1 bg-black/85 border border-white/25 font-mono-tech text-[10px] tracking-widest uppercase">
-                          {ev.district}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0D] via-[#0A0A0D]/30 to-transparent" />
+                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="px-3 py-1 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+                            {ev.genre}
+                          </span>
+                          <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono-tech text-[10px] tracking-widest uppercase text-[#F4EFE6]">
+                            {ev.district}
+                          </span>
+                        </div>
+                        <span className="px-3 py-1 rounded-full bg-[#F4EFE6] text-[#050505] font-mono-tech text-[10px] font-bold tracking-widest uppercase shrink-0">
+                          {ev.status}
                         </span>
                       </div>
-                      <span className="absolute top-3 right-3 px-2.5 py-1 bg-white text-[#050505] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
-                        {ev.status}
-                      </span>
                     </div>
 
-                    <div className="p-6">
-                      <div className="font-mono-tech text-[11px] tracking-[0.18em] text-[#00E5FF] uppercase">
-                        {ev.date} · {ev.time}
+                    <div className="px-5 sm:px-6 pt-1 pb-5 -mt-6 relative z-10">
+                      <div className="font-mono-tech text-[11px] tracking-[0.16em] text-[#E11D2E] uppercase">
+                        {ev.date} · {ev.time} · 21+
                       </div>
-                      <h3 className="mt-2 font-display font-extrabold text-2xl uppercase tracking-tight">
+                      <h3 className="mt-1.5 font-display font-extrabold text-2xl sm:text-[1.7rem] uppercase tracking-tight text-[#F4EFE6] leading-tight">
                         {ev.title}
                       </h3>
-                      <div className="mt-2 font-mono-tech text-xs text-white/75 flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
+                      <div className="mt-2 font-mono-tech text-xs text-[#F4EFE6]/75 flex items-center gap-2">
+                        <MapPin className="w-3.5 h-3.5 text-[#E11D2E] shrink-0" />
                         <span>{ev.venue}</span>
                       </div>
-                      <p className="mt-3 text-sm text-white/70 leading-relaxed">{ev.description}</p>
+                      <p className="mt-3 text-sm text-[#F4EFE6]/68 leading-relaxed">{ev.description}</p>
 
                       <div className="mt-5">
-                        <div className="flex justify-between font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1.5">
-                          <span>ROOM CAPACITY</span>
-                          <span className="text-[#00E5FF]">{ev.capacity || 80}% RESERVED</span>
+                        <div className="flex justify-between font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5">
+                          <span>ROOM DEMAND</span>
+                          <span className="text-[#E11D2E]">{ev.capacity || 80}% CLAIMED</span>
                         </div>
-                        <div className="h-1.5 w-full bg-white/10 overflow-hidden">
+                        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                           <div
-                            className="h-full bg-[#00E5FF]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#E11D2E] to-[#FF5E6C]"
                             style={{ width: `${ev.capacity || 80}%` }}
                           />
                         </div>
@@ -2853,32 +2728,29 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                  <div className="px-5 sm:px-6 pb-6 pt-2 flex items-center gap-2">
                     <button
                       onClick={() => openRsvp(ev.title)}
-                      className="flex-1 min-w-[130px] py-3 px-3 bg-[#00E5FF] text-[#050505] hover:bg-white font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-colors cursor-pointer"
+                      className="flex-1 py-3.5 px-4 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-colors cursor-pointer"
                     >
                       PRIORITY RSVP
                     </button>
                     <button
                       onClick={() => setDetailEvent(ev)}
-                      className="py-3 px-4 border border-white/30 hover:bg-white hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-colors cursor-pointer"
+                      className="py-3.5 px-4 rounded-full bg-white/[0.07] hover:bg-[#F4EFE6] text-[#F4EFE6] hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-widest uppercase transition-colors cursor-pointer"
                     >
                       DETAILS
                     </button>
                     <button
                       onClick={() => handleShareEvent(ev)}
-                      className="py-3 px-3.5 border border-white/25 hover:border-[#00E5FF] hover:text-[#00E5FF] font-mono-tech text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 hover:border-[#E11D2E] hover:text-[#E11D2E] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                       aria-label={`Copy group chat invite for ${ev.title}`}
                     >
                       {copiedId === ev.id ? (
-                        <Check className="w-3.5 h-3.5 text-[#00E5FF]" />
+                        <Check className="w-4 h-4 text-[#E11D2E]" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-4 h-4" />
                       )}
-                      <span className="hidden sm:inline">
-                        {copiedId === ev.id ? 'COPIED' : 'SHARE'}
-                      </span>
                     </button>
                   </div>
                 </article>
@@ -2888,173 +2760,373 @@ export default function App() {
         </section>
 
         {/* ==================================================================
-            SECTION 3: SOUND & CHICAGO CLUB CIRCUIT — PURE WHITE (#FFFFFF) + ELECTRIC VIOLET (#7C3AED)
+            SECTION 3: WHAT WE DO — SCULPTED FLOATING OFF-WHITE EDITORIAL SHEET
         ================================================================== */}
         <section
-          id="circuit"
-          aria-labelledby="circuit-heading"
-          className="bg-white text-[#050505] bg-dot-light border-b-4 border-[#050505] py-20 sm:py-24 scroll-mt-16"
+          id="what-we-do"
+          aria-labelledby="what-we-do-heading"
+          className="px-2 sm:px-4 lg:px-6 py-4 scroll-mt-20"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-3xl mb-12">
-              <p className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#7C3AED] uppercase mb-2">
-                CHICAGO SOUND &amp; CIRCUIT
-              </p>
-              <MaskedReveal>
-                <h2
-                  id="circuit-heading"
-                  className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight uppercase leading-[0.95]"
-                >
-                  BOLLYWOOD FLAGSHIPS. MULTI-VENUE CHICAGO REACH.
-                </h2>
-              </MaskedReveal>
-            </div>
+          <div className="max-w-[1440px] mx-auto rounded-[36px] sm:rounded-[52px] bg-[#F4EFE6] text-[#050505] py-16 sm:py-24 px-5 sm:px-10 lg:px-14 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+                <div>
+                  <p className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#E11D2E] uppercase mb-2">
+                    WHAT WE DO
+                  </p>
+                  <MaskedReveal>
+                    <h2
+                      id="what-we-do-heading"
+                      className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight uppercase leading-[0.9]"
+                    >
+                      EVERY KIND OF NIGHT
+                    </h2>
+                  </MaskedReveal>
+                </div>
+                <p className="max-w-sm text-sm sm:text-base text-black/65 leading-relaxed">
+                  Curated formats across Chicago—designed for crowds who want more than a standard
+                  weekend plan.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {DJ_DECK_PRESETS.map((preset) => {
-                  const isActive = activeDeck.id === preset.id;
+              {/* Fluid Unboxed Editorial Bento Strips (No Hard Black Wireframe Boxes) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                {WHAT_WE_DO_ITEMS.map((item) => (
+                  <article
+                    key={item.title}
+                    className="group rounded-[28px] bg-white/80 hover:bg-[#050505] hover:text-[#F4EFE6] p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between min-h-[185px] sm:min-h-[215px] shadow-[0_8px_30px_rgba(5,5,5,0.05)] hover:shadow-[0_24px_50px_rgba(5,5,5,0.22)] hover:-translate-y-1"
+                  >
+                    <div>
+                      <div className="w-8 h-1 rounded-full bg-[#E11D2E] mb-5 transition-all duration-300 group-hover:w-14" />
+                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight leading-none">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm sm:text-[15px] text-black/68 group-hover:text-[#F4EFE6]/72 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            SECTION 4: CELEBRATE WITH US — MOBILE SNAP DECK + TACTILE ADD-ON PILLS
+            (STRICTLY "INQUIRE FOR PRICING" — ZERO TABLE PRICES)
+        ================================================================== */}
+        <section
+          id="packages"
+          aria-labelledby="packages-heading"
+          className="py-16 sm:py-24 scroll-mt-20"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14 sm:space-y-20">
+            {/* Core Service Packages */}
+            <div>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                  <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase mb-2">
+                    PACKAGES &amp; SERVICES
+                  </p>
+                  <MaskedReveal>
+                    <h2
+                      id="packages-heading"
+                      className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight leading-[0.92] text-[#F4EFE6]"
+                    >
+                      CELEBRATE WITH US
+                    </h2>
+                  </MaskedReveal>
+                </div>
+                <span className="md:hidden font-mono-tech text-[10px] tracking-[0.2em] text-[#F4EFE6]/45 uppercase">
+                  SWIPE PACKAGES →
+                </span>
+              </div>
+
+              <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0 no-scrollbar">
+                {SERVICE_PACKAGES.map((pkg) => {
+                  const selected = conciergeForm.packageName === pkg.title;
                   return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      data-cursor="LOAD DECK"
-                      onClick={() => selectDeckPreset(preset)}
-                      className={`text-left p-5 border-2 active:scale-[0.98] transition-all cursor-pointer flex flex-col justify-between ${
-                        isActive
-                          ? 'bg-[#050505] text-white border-[#050505] shadow-[6px_6px_0px_#7C3AED]'
-                          : 'bg-white text-[#050505] border-[#050505] hover:bg-[#050505] hover:text-white'
+                    <article
+                      key={pkg.id}
+                      data-cursor="INQUIRE"
+                      className={`w-[84vw] sm:w-[66vw] md:w-auto shrink-0 snap-center rounded-[30px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
+                        selected
+                          ? 'bg-gradient-to-b from-[#E11D2E]/20 to-[#0C0C10] border border-[#E11D2E]/75 shadow-[0_20px_50px_rgba(225,29,46,0.2)]'
+                          : 'glass-panel border border-white/10 hover:border-white/30'
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className="px-2 py-0.5 font-mono-tech text-[10px] font-bold tracking-widest uppercase"
-                            style={{
-                              backgroundColor: preset.color,
-                              color: preset.color === '#00E5FF' ? '#050505' : '#FFFFFF'
-                            }}
-                          >
-                            {preset.bpm} BPM
-                          </span>
-                          <Disc3
-                            className={`w-4 h-4 ${isActive ? 'animate-cdj-spin text-[#7C3AED]' : 'opacity-40'}`}
-                          />
-                        </div>
-                        <h3 className="mt-3 font-display font-extrabold text-xl uppercase tracking-tight">
-                          {preset.name}
+                        <span className="inline-flex px-3 py-1 rounded-full bg-[#E11D2E]/15 border border-[#E11D2E]/35 font-mono-tech text-[10px] font-bold tracking-[0.18em] text-[#E11D2E] uppercase mb-4">
+                          INQUIRE FOR PRICING
+                        </span>
+                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight leading-[0.96] text-[#F4EFE6]">
+                          {pkg.title}
                         </h3>
-                        <p className={`mt-2 text-xs leading-relaxed ${isActive ? 'text-white/75' : 'text-black/70'}`}>
-                          {preset.desc}
+                        <p className="mt-3 text-sm text-[#F4EFE6]/72 leading-relaxed">
+                          {pkg.desc}
                         </p>
+                        <div className="mt-4 pt-3.5 border-t border-white/10 font-mono-tech text-[11px] text-[#F4EFE6]/55">
+                          {pkg.includes}
+                        </div>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-current/15 font-mono-tech text-[10px] font-bold tracking-widest uppercase flex items-center justify-between">
-                        <span>{isActive ? 'ACTIVE ON DECK' : 'LOAD ON DECK'}</span>
-                        <Zap className="w-3.5 h-3.5" />
+
+                      <div className="mt-6">
+                        <MagneticButton
+                          type="button"
+                          onClick={() => handleSelectPackage(pkg.title)}
+                          className={`w-full py-3.5 px-4 rounded-full font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer ${
+                            selected
+                              ? 'bg-[#F4EFE6] text-[#050505]'
+                              : 'bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505]'
+                          }`}
+                        >
+                          {selected ? 'SELECTED — CUSTOMIZE BELOW' : 'ASK ABOUT THIS'}
+                        </MagneticButton>
                       </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Tactile Pill-Based Add-Ons Selector (Mobile-First, Zero Box Grid Fatigue) */}
+            <div className="rounded-[32px] glass-panel border border-white/10 p-6 sm:p-9">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase mb-1">
+                    ADD-ONS · INQUIRE FOR PRICING
+                  </p>
+                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#F4EFE6]">
+                    ELEVATE ANY PACKAGE
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-[#F4EFE6]/60">
+                  Tap any add-on to attach it directly to your brief.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {ADD_ON_ITEMS.map((addon) => {
+                  const active = conciergeForm.addOns.includes(addon.title);
+                  return (
+                    <button
+                      key={addon.id}
+                      type="button"
+                      onClick={() => handleToggleAddOn(addon.title)}
+                      className={`text-left p-4 sm:p-5 rounded-2xl transition-all cursor-pointer flex items-start justify-between gap-3 ${
+                        active
+                          ? 'bg-[#E11D2E]/20 border border-[#E11D2E] shadow-[0_8px_28px_rgba(225,29,46,0.2)]'
+                          : 'bg-white/[0.04] border border-white/10 hover:bg-white/[0.08]'
+                      }`}
+                    >
+                      <div>
+                        <div className="font-display font-extrabold text-lg uppercase tracking-tight text-[#F4EFE6]">
+                          {addon.title}
+                        </div>
+                        <p className="mt-1 text-xs sm:text-sm text-[#F4EFE6]/65 leading-snug">
+                          {addon.desc}
+                        </p>
+                        <div className="mt-2 font-mono-tech text-[9px] font-bold tracking-[0.18em] text-[#E11D2E] uppercase">
+                          {active ? 'ATTACHED TO BRIEF' : 'INQUIRE FOR PRICING'}
+                        </div>
+                      </div>
+                      <span
+                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors mt-0.5 ${
+                          active
+                            ? 'bg-[#E11D2E] text-white'
+                            : 'bg-white/[0.08] text-white/60'
+                        }`}
+                      >
+                        {active ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      </span>
                     </button>
                   );
                 })}
               </div>
+            </div>
 
-              <article className="lg:col-span-6 bg-[#050505] text-white border-2 border-[#050505] p-7 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-3 py-1 bg-[#7C3AED] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase mb-4">
-                    HEADLINE ATTRACTION
-                  </span>
-                  <h3 className="font-display font-extrabold text-3xl uppercase tracking-tight">
-                    BOLLYWOOD &amp; DESI LUXURY NIGHTS
-                  </h3>
-                  <p className="mt-3 text-white/75 text-sm sm:text-base leading-relaxed">
-                    Our signature rooms bring together Chicago’s best Bollywood, Punjabi, Bhangra, and
-                    Desi House selectors—paired with concert-grade sound, monochrome-chic crowds,
-                    and seamless VIP hospitality.
+            {/* Fluid Concierge Inquiry Builder (No Prices Displayed) */}
+            <div id="inquire" className="scroll-mt-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div className="lg:col-span-5 space-y-5">
+                  <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase">
+                    DIRECT CONCIERGE
                   </p>
+                  <MaskedReveal>
+                    <h3 className="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-[0.94] text-[#F4EFE6]">
+                      BUILD YOUR CHICAGO NIGHT.
+                    </h3>
+                  </MaskedReveal>
+                  <p className="text-[#F4EFE6]/70 text-sm sm:text-base leading-relaxed">
+                    Every VIP table, venue rental, yacht charter, and private production is quoted
+                    directly around your date, guest count, and room preferences.
+                  </p>
+
+                  <div className="rounded-[26px] p-5 sm:p-6 bg-gradient-to-br from-[#E11D2E]/15 via-white/[0.04] to-transparent border border-[#E11D2E]/30 space-y-2.5">
+                    <div className="font-mono-tech text-[10px] tracking-[0.22em] text-[#E11D2E] uppercase">
+                      LIVE BRIEF SUMMARY
+                    </div>
+                    <div className="font-display font-extrabold text-2xl text-[#F4EFE6] uppercase">
+                      {conciergeForm.packageName}
+                    </div>
+                    <div className="font-mono-tech text-[11px] text-[#F4EFE6]/70">
+                      {conciergeForm.guests} GUESTS · {conciergeForm.district.toUpperCase()}, CHICAGO
+                    </div>
+                    {conciergeForm.addOns.length > 0 && (
+                      <div className="pt-1 flex flex-wrap gap-1.5">
+                        {conciergeForm.addOns.map((a) => (
+                          <span
+                            key={a}
+                            className="px-2.5 py-1 rounded-full bg-[#E11D2E]/20 border border-[#E11D2E]/40 font-mono-tech text-[10px] text-[#F4EFE6]"
+                          >
+                            + {a}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <div className="pt-1 font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/50 uppercase">
+                      CUSTOM QUOTE · INQUIRE FOR PRICING
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-between font-mono-tech text-xs">
-                  <span className="text-white/60">WEEKLY &amp; HOLIDAY TAKEOVERS</span>
-                  <button
-                    onClick={() => {
-                      setActiveFilter('BOLLYWOOD');
-                      scrollTo('drops');
-                    }}
-                    className="text-white hover:text-[#7C3AED] font-bold uppercase flex items-center gap-1 cursor-pointer"
+
+                <div className="lg:col-span-7">
+                  <SpecularCard
+                    accent={BRAND_RED}
+                    enableTilt={false}
+                    className="border-beam-card rounded-[32px]"
+                    style={{ '--beam-color': BRAND_RED }}
                   >
-                    VIEW BOLLYWOOD DROPS <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </article>
+                    <div className="rounded-[32px] bg-[#0B0B0F] p-5 sm:p-8 space-y-5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="concierge-pkg"
+                            className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                          >
+                            SERVICE / PACKAGE
+                          </label>
+                          <select
+                            id="concierge-pkg"
+                            value={conciergeForm.packageName}
+                            onChange={(e) =>
+                              setConciergeForm({ ...conciergeForm, packageName: e.target.value })
+                            }
+                            className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 font-mono-tech text-xs text-[#F4EFE6] focus:border-[#E11D2E] focus:outline-none"
+                          >
+                            {SERVICE_PACKAGES.map((p) => (
+                              <option key={p.id} value={p.title} className="bg-[#0A0A0D]">
+                                {p.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <article className="bg-white border-2 border-[#050505] p-6 flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono-tech text-[10px] font-bold tracking-widest text-[#7C3AED] uppercase">
-                      SOUND PILLAR
-                    </span>
-                    <h3 className="mt-2 font-display font-extrabold text-2xl uppercase tracking-tight">
-                      HOUSE &amp; AFRO-HOUSE
-                    </h3>
-                    <p className="mt-3 text-black/75 text-sm leading-relaxed">
-                      Deep Chicago House roots meet Afro-House percussion and melodic late-night
-                      cuts in intimate, high-output sound rooms.
-                    </p>
-                  </div>
-                  <div className="mt-5 font-mono-tech text-[11px] font-bold text-[#7C3AED]">
-                    WEST LOOP · RIVER NORTH
-                  </div>
-                </article>
+                        <div>
+                          <label
+                            htmlFor="concierge-district"
+                            className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                          >
+                            CHICAGO NEIGHBORHOOD
+                          </label>
+                          <select
+                            id="concierge-district"
+                            value={conciergeForm.district}
+                            onChange={(e) =>
+                              setConciergeForm({ ...conciergeForm, district: e.target.value })
+                            }
+                            className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 font-mono-tech text-xs text-[#F4EFE6] focus:border-[#E11D2E] focus:outline-none"
+                          >
+                            {CHICAGO_DISTRICTS.map((d) => (
+                              <option key={d} value={d} className="bg-[#0A0A0D]">
+                                {d}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
 
-                <article className="bg-white border-2 border-[#050505] p-6 flex flex-col justify-between">
-                  <div>
-                    <span className="font-mono-tech text-[10px] font-bold tracking-widest text-[#7C3AED] uppercase">
-                      SOUND PILLAR
-                    </span>
-                    <h3 className="mt-2 font-display font-extrabold text-2xl uppercase tracking-tight">
-                      HIP-HOP &amp; MASHUPS
-                    </h3>
-                    <p className="mt-3 text-black/75 text-sm leading-relaxed">
-                      High-energy open-format Hip-Hop, R&amp;B, and custom Bollywood crossover sets
-                      engineered for packed dancefloors until 4 AM.
-                    </p>
-                  </div>
-                  <div className="mt-5 font-mono-tech text-[11px] font-bold text-[#7C3AED]">
-                    GOLD COAST · FULTON MARKET
-                  </div>
-                </article>
-              </div>
+                      <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+                        <div className="flex justify-between font-mono-tech text-xs mb-2">
+                          <label htmlFor="concierge-guests" className="text-[#F4EFE6]/65">
+                            ESTIMATED GROUP SIZE
+                          </label>
+                          <span className="text-[#E11D2E] font-bold">
+                            {conciergeForm.guests} GUESTS
+                          </span>
+                        </div>
+                        <input
+                          id="concierge-guests"
+                          type="range"
+                          min="4"
+                          max="100"
+                          value={conciergeForm.guests}
+                          onChange={(e) =>
+                            setConciergeForm({ ...conciergeForm, guests: Number(e.target.value) })
+                          }
+                          className="w-full accent-[#E11D2E]"
+                        />
+                      </div>
 
-              <div className="lg:col-span-12 bg-white border-2 border-[#050505] p-6 sm:p-8 shadow-[8px_8px_0px_#7C3AED]">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 className="font-display font-extrabold text-xl uppercase mb-3">
-                      CHICAGO NIGHTCLUB DISTRICTS
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {CHICAGO_DISTRICTS.map((d) => (
-                        <span
-                          key={d}
-                          className="px-3 py-1.5 bg-[#050505] text-white font-mono-tech text-[11px] font-bold tracking-wider uppercase"
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input
+                          type="text"
+                          aria-label="Your Name"
+                          placeholder="YOUR NAME"
+                          value={conciergeForm.name}
+                          onChange={(e) =>
+                            setConciergeForm({ ...conciergeForm, name: e.target.value })
+                          }
+                          className="rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 text-xs font-mono-tech text-[#F4EFE6] placeholder:text-white/40 focus:border-[#E11D2E] focus:outline-none"
+                        />
+                        <input
+                          type="text"
+                          aria-label="Phone or Instagram Handle"
+                          placeholder="PHONE OR @IG"
+                          value={conciergeForm.contact}
+                          onChange={(e) =>
+                            setConciergeForm({ ...conciergeForm, contact: e.target.value })
+                          }
+                          className="rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 text-xs font-mono-tech text-[#F4EFE6] placeholder:text-white/40 focus:border-[#E11D2E] focus:outline-none"
+                        />
+                        <input
+                          type="text"
+                          aria-label="Target Date"
+                          placeholder="DATE (OPTIONAL)"
+                          value={conciergeForm.eventDate}
+                          onChange={(e) =>
+                            setConciergeForm({ ...conciergeForm, eventDate: e.target.value })
+                          }
+                          className="rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 text-xs font-mono-tech text-[#F4EFE6] placeholder:text-white/40 focus:border-[#E11D2E] focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <MagneticButton
+                          type="button"
+                          onClick={handleConciergeEmail}
+                          data-cursor="SEND BRIEF"
+                          className="py-4 px-5 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
-                          {d}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="font-display font-extrabold text-xl uppercase mb-3">
-                      CHICAGOLAND SUBURBS COMMUNITY
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {CHICAGOLAND_SUBURBS.map((s) => (
-                        <span
-                          key={s}
-                          className="px-3 py-1.5 border-2 border-[#7C3AED] text-[#7C3AED] font-mono-tech text-[11px] font-bold tracking-wider uppercase"
+                          <Mail className="w-4 h-4" /> SEND INQUIRY
+                        </MagneticButton>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copyText(
+                              buildConciergeSummary(),
+                              'INQUIRY BRIEF COPIED TO CLIPBOARD',
+                              BRAND_RED
+                            )
+                          }
+                          className="py-4 px-5 rounded-full bg-white/[0.06] border border-white/15 text-[#F4EFE6] hover:bg-[#F4EFE6] hover:text-[#050505] active:scale-[0.97] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 transition-all cursor-pointer"
                         >
-                          {s}
-                        </span>
-                      ))}
+                          <Copy className="w-4 h-4" /> COPY BRIEF
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </SpecularCard>
                 </div>
               </div>
             </div>
@@ -3062,23 +3134,23 @@ export default function App() {
         </section>
 
         {/* ==================================================================
-            SECTION 4: VISUAL ARCHIVE — VOID BLACK (#050507) + HOT MAGENTA (#FF007A)
+            SECTION 5: PAST EVENTS VISUAL ARCHIVE — EDGE-TO-EDGE FILMSTRIP
         ================================================================== */}
         <section
           id="archive"
           aria-labelledby="archive-heading"
-          className="bg-[#050507]/85 border-b border-white/15 py-20 sm:py-24 scroll-mt-16"
+          className="py-16 sm:py-24 scroll-mt-20"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
               <div>
-                <p className="font-mono-tech text-xs tracking-[0.25em] text-[#FF007A] uppercase mb-2">
-                  VISUAL ARCHIVE
+                <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase mb-2">
+                  PAST EVENTS
                 </p>
                 <MaskedReveal>
                   <h2
                     id="archive-heading"
-                    className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight uppercase"
+                    className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase text-[#F4EFE6]"
                   >
                     LAST NIGHT IN CHICAGO
                   </h2>
@@ -3090,7 +3162,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="INSTAGRAM"
-                className="self-start sm:self-auto px-5 py-3 bg-[#FF007A] text-white hover:bg-white hover:text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center gap-2 transition-colors"
+                className="self-start sm:self-auto px-5 py-3 rounded-full bg-white/[0.07] hover:bg-[#E11D2E] text-[#F4EFE6] border border-white/[0.12] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center gap-2 transition-colors"
               >
                 <Instagram className="w-4 h-4" />
                 {INSTAGRAM_HANDLE}
@@ -3098,14 +3170,19 @@ export default function App() {
               </a>
             </div>
 
-            <VelocitySkewGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[240px]">
+            <div className="sm:hidden font-mono-tech text-[10px] tracking-[0.2em] text-[#F4EFE6]/45 uppercase mb-3">
+              SWIPE ARCHIVE · TAP FOR FULL COLOR →
+            </div>
+
+            {/* Mobile: Swipeable Rounded Filmstrip | Desktop: Fluid Asymmetric Collage */}
+            <VelocitySkewGrid className="flex sm:grid sm:grid-cols-2 md:grid-cols-4 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 sm:pb-0 no-scrollbar sm:auto-rows-[245px]">
               {archive.map((photo, idx) => (
                 <button
                   key={photo.id}
                   type="button"
                   data-cursor="FULL COLOR"
                   onClick={() => setLightboxIdx(idx)}
-                  className={`group block relative w-full h-full min-h-[240px] overflow-hidden border border-white/25 hover:border-[#FF007A] hover:shadow-[0_0_28px_rgba(255,0,122,0.35)] bg-[#0B0B0D] text-left cursor-pointer transition-all ${
+                  className={`w-[78vw] h-[340px] sm:w-full sm:h-full shrink-0 snap-center group block relative min-h-[245px] rounded-[26px] overflow-hidden bg-[#0B0B0D] text-left cursor-pointer transition-all hover:shadow-[0_18px_48px_rgba(225,29,46,0.28)] ${
                     photo.span || 'md:col-span-1 md:row-span-1'
                   }`}
                   aria-label={`Open full color photo: ${photo.caption}`}
@@ -3114,20 +3191,16 @@ export default function App() {
                     src={photo.url}
                     alt={photo.caption}
                     fallbackIndex={idx + 1}
-                    accent="#FF007A"
+                    accent={BRAND_RED}
                   />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[#FF007A]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mix-blend-screen"
-                  />
-                  <span className="relative z-10 inline-block m-3 px-2 py-0.5 bg-[#FF007A] text-white font-mono-tech text-[9px] font-bold tracking-widest uppercase">
+                  <span className="relative z-10 inline-block m-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[#F4EFE6] font-mono-tech text-[9px] font-bold tracking-widest uppercase">
                     {photo.category}
                   </span>
-                  <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 bg-gradient-to-t from-black via-black/80 to-transparent">
-                    <div className="font-mono-tech text-[10px] tracking-widest text-white/65">
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-4 bg-gradient-to-t from-black/95 via-black/65 to-transparent">
+                    <div className="font-mono-tech text-[10px] tracking-widest text-[#E11D2E]">
                       {photo.date}
                     </div>
-                    <div className="font-display font-bold text-sm uppercase tracking-tight">
+                    <div className="font-display font-bold text-sm sm:text-base uppercase tracking-tight text-[#F4EFE6]">
                       {photo.caption}
                     </div>
                   </div>
@@ -3138,339 +3211,248 @@ export default function App() {
         </section>
 
         {/* ==================================================================
-            SECTION 5: VIP TABLES & BOTTLE SERVICE — VOID BLACK (#0A0A0D) + SOLAR GOLD (#FFB800)
+            SECTION 6: WHO WE ARE — OPEN EDITORIAL MANIFESTO IN NEGATIVE SPACE
         ================================================================== */}
         <section
-          id="vip"
-          aria-labelledby="vip-heading"
-          className="relative bg-[#0A0A0D]/90 border-b border-white/15 py-20 sm:py-24 scroll-mt-16 overflow-hidden"
+          id="about"
+          aria-labelledby="about-heading"
+          className="py-16 sm:py-28 scroll-mt-20 overflow-hidden"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-10 w-[420px] h-[420px] rounded-full opacity-15 blur-[130px]"
-            style={{ background: '#FFB800' }}
-          />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
-            <div className="lg:col-span-5 space-y-5">
-              <p className="font-mono-tech text-xs tracking-[0.25em] text-[#FFB800] uppercase">
-                BOTTLE SERVICE &amp; TABLES
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase">
+                WHO WE ARE
               </p>
               <MaskedReveal>
                 <h2
-                  id="vip-heading"
-                  className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.95]"
+                  id="about-heading"
+                  className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.94] text-[#F4EFE6]"
                 >
-                  VIP TABLES &amp; PRIVATE HOSTING.
+                  MORE THAN JUST A NIGHT OUT.
                 </h2>
               </MaskedReveal>
-              <p className="text-white/75 text-base leading-relaxed">
-                Dedicated express entry, prime DJ booth or stage placement, and direct host
-                coordination across River North, West Loop, and Gold Coast venues.
-              </p>
 
-              <div className="p-5 border border-[#FFB800]/40 bg-[#050505] specular-hairline">
-                <div className="font-mono-tech text-[10px] tracking-widest text-[#FFB800] uppercase">
-                  ESTIMATED TABLE MINIMUM
-                </div>
-                <div className="font-display font-extrabold text-3xl text-white mt-1">
-                  {vipEstimate}
-                </div>
-                <div className="font-mono-tech text-[11px] text-white/60 mt-1">
-                  {vipForm.guests} GUESTS · {vipForm.tier} · {vipForm.district.toUpperCase()}
-                </div>
+              <div className="pl-5 border-l-2 border-[#E11D2E] space-y-1.5">
+                <p className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-[#F4EFE6]">
+                  Beyond the ordinary. Outside the expected.
+                </p>
+                <p className="font-mono-tech text-xs tracking-[0.22em] text-[#E11D2E] uppercase">
+                  WELCOME TO OFFLIST.
+                </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <SpecularCard
-                accent="#FFB800"
-                enableTilt={false}
-                className="border-beam-card"
-                style={{ '--beam-color': '#FFB800' }}
-              >
-                <div className="bg-[#050505] border border-[#FFB800]/50 p-6 sm:p-8 space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="vip-district"
-                        className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1.5"
+            <div className="lg:col-span-7 space-y-5 text-[#F4EFE6]/78 text-[15px] sm:text-lg leading-relaxed">
+              <p className="text-[#F4EFE6] text-lg sm:text-xl font-medium leading-relaxed">
+                OFFLIST is a Chicago-based nightlife, entertainment, and event production brand
+                built for those who want more than just a night out.
+              </p>
+              <p>
+                We curate unforgettable experiences that bring people together through music,
+                culture, and nightlife. From exclusive parties and immersive themed events to
+                citywide bar crawls and venue takeovers, we’re redefining how Chicago goes out.
+              </p>
+              <p>
+                At our core, OFFLIST is about connection, creativity, and creating moments worth
+                remembering. We bring together passionate people, exceptional talent, and some of
+                the city’s most exciting destinations to deliver experiences that go beyond the
+                ordinary.
+              </p>
+              <p>
+                We’re not just throwing events. We’re building a community, shaping nightlife
+                culture, and creating a lifestyle around unforgettable experiences.
+              </p>
+            </div>
+          </div>
+
+          {/* Flowing Unboxed Partner Venue Ribbon */}
+          <div className="mt-14 pt-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-4 font-mono-tech text-[10px] tracking-[0.24em] text-[#F4EFE6]/45 uppercase">
+              CHICAGO ROOMS &amp; PARTNER VENUES
+            </div>
+            <div className="overflow-hidden select-none">
+              <div className="animate-marquee-slow flex items-center gap-3">
+                {[0, 1].map((dup) => (
+                  <div key={dup} className="flex items-center gap-3 shrink-0 pr-3">
+                    {CHICAGO_PARTNER_VENUES.map((v) => (
+                      <span
+                        key={`${dup}-${v}`}
+                        className="px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10 font-mono-tech text-xs tracking-wider text-[#F4EFE6]/85 uppercase"
                       >
-                        CLUB DISTRICT
-                      </label>
-                      <select
-                        id="vip-district"
-                        value={vipForm.district}
-                        onChange={(e) => setVipForm({ ...vipForm, district: e.target.value })}
-                        className="w-full bg-[#0A0A0D] border border-white/25 px-3.5 py-3 font-mono-tech text-xs text-white focus:border-[#FFB800] focus:outline-none"
-                      >
-                        {CHICAGO_DISTRICTS.map((d) => (
-                          <option key={d} value={d}>
-                            {d}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="vip-vibe"
-                        className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1.5"
-                      >
-                        PREFERRED SOUND
-                      </label>
-                      <select
-                        id="vip-vibe"
-                        value={vipForm.vibe}
-                        onChange={(e) => setVipForm({ ...vipForm, vibe: e.target.value })}
-                        className="w-full bg-[#0A0A0D] border border-white/25 px-3.5 py-3 font-mono-tech text-xs text-white focus:border-[#FFB800] focus:outline-none"
-                      >
-                        {['Bollywood', 'House & Afro-House', 'Hip-Hop', 'Mixed / All-Access'].map(
-                          (v) => (
-                            <option key={v} value={v}>
-                              {v}
-                            </option>
-                          )
-                        )}
-                      </select>
-                    </div>
+                        {v}
+                      </span>
+                    ))}
                   </div>
-
-                  <div>
-                    <div className="flex justify-between font-mono-tech text-xs mb-2">
-                      <label htmlFor="vip-guests" className="text-white/65">
-                        GROUP SIZE
-                      </label>
-                      <span className="text-[#FFB800] font-bold">{vipForm.guests} GUESTS</span>
-                    </div>
-                    <input
-                      id="vip-guests"
-                      type="range"
-                      min="4"
-                      max="25"
-                      value={vipForm.guests}
-                      onChange={(e) => setVipForm({ ...vipForm, guests: Number(e.target.value) })}
-                      className="w-full accent-[#FFB800]"
-                    />
-                  </div>
-
-                  <div>
-                    <span className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-2">
-                      VENUE ZONE
-                    </span>
-                    <div className="grid grid-cols-3 gap-2">
-                      {['MAIN FLOOR RAIL', 'DJ BOOTH STAGE', 'MEZZANINE SKYBOX'].map((tier) => {
-                        const active = vipForm.tier === tier;
-                        return (
-                          <button
-                            key={tier}
-                            type="button"
-                            onClick={() => setVipForm({ ...vipForm, tier })}
-                            className={`py-2.5 px-2 font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-wider uppercase border transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[#FFB800] text-[#050505] border-[#FFB800]'
-                                : 'bg-[#0A0A0D] text-white/80 border-white/25 hover:border-[#FFB800]'
-                            }`}
-                          >
-                            {tier}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="text"
-                      aria-label="Your Name"
-                      placeholder="YOUR NAME"
-                      value={vipForm.name}
-                      onChange={(e) => setVipForm({ ...vipForm, name: e.target.value })}
-                      className="bg-[#0A0A0D] border border-white/25 px-3.5 py-3 text-xs font-mono-tech text-white focus:border-[#FFB800] focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      aria-label="Phone or Instagram Handle"
-                      placeholder="PHONE OR @INSTAGRAM"
-                      value={vipForm.contact}
-                      onChange={(e) => setVipForm({ ...vipForm, contact: e.target.value })}
-                      className="bg-[#0A0A0D] border border-white/25 px-3.5 py-3 text-xs font-mono-tech text-white focus:border-[#FFB800] focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <MagneticButton
-                      type="button"
-                      onClick={handleVipEmail}
-                      data-cursor="BOOK VIP"
-                      className="py-3.5 px-4 bg-[#FFB800] text-[#050505] hover:bg-white font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <Mail className="w-4 h-4" /> EMAIL {OFFICIAL_EMAIL}
-                    </MagneticButton>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        copyText(buildVipSummary(), 'VIP INQUIRY COPIED TO CLIPBOARD', '#FFB800')
-                      }
-                      className="py-3.5 px-4 border-2 border-white text-white hover:border-[#FFB800] hover:text-[#FFB800] active:scale-[0.97] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    >
-                      <Copy className="w-4 h-4" /> COPY INQUIRY
-                    </button>
-                  </div>
-                </div>
-              </SpecularCard>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ==================================================================
-            SECTION 6: DROP LIST & WEBSITE QR ACCESS — PURE WHITE (#FFFFFF) + ELECTRIC COBALT (#1D4ED8) + SUBTLE ACID LIME BADGE
+            SECTION 7: GET ON THE LIST & WEBSITE QR — SCULPTED OFF-WHITE SHEET
         ================================================================== */}
         <section
           id="drop-list"
           aria-labelledby="droplist-heading"
-          className="bg-white text-[#050505] bg-dot-light border-b-4 border-[#050505] py-20 sm:py-24 scroll-mt-16"
+          className="px-2 sm:px-4 lg:px-6 py-4 scroll-mt-20"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left: Instant Drop List Signup */}
-            <div className="lg:col-span-7 bg-white border-4 border-[#050505] p-6 sm:p-10 shadow-[10px_10px_0px_#1D4ED8] flex flex-col justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                  <span className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#1D4ED8] uppercase">
-                    PRIORITY ACCESS
+          <div className="max-w-[1440px] mx-auto rounded-[36px] sm:rounded-[52px] bg-[#F4EFE6] text-[#050505] py-14 sm:py-20 px-5 sm:px-10 lg:px-14">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#E11D2E] uppercase">
+                    GET ON THE LIST
                   </span>
-                  <span className="px-2.5 py-0.5 bg-[#CCFF00] text-[#050505] font-mono-tech text-[10px] font-bold tracking-widest uppercase border border-[#050505]">
+                  <span className="px-3 py-1 rounded-full bg-[#050505] text-[#F4EFE6] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
                     FIRST ACCESS
                   </span>
                 </div>
                 <MaskedReveal>
                   <h2
                     id="droplist-heading"
-                    className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-[0.92]"
+                    className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight leading-[0.9]"
                   >
-                    JOIN THE DROP LIST.
+                    NEVER MISS THE DROP.
                   </h2>
                 </MaskedReveal>
-                <p className="mt-4 text-black/75 text-base leading-relaxed max-w-xl">
-                  Get secret Chicago venue drops, early-bird Bollywood &amp; House tickets, and
-                  priority entry links directly from {OFFICIAL_EMAIL}.
+                <p className="text-black/70 text-[15px] sm:text-base leading-relaxed max-w-xl">
+                  Get early access to Chicago parties, Bollywood nights, House sessions, citywide
+                  bar crawls, and secret venue announcements directly from {OFFICIAL_EMAIL}.
                 </p>
 
-                <form onSubmit={handleSubscribe} className="mt-7 flex flex-col sm:flex-row gap-3">
+                {/* Unified Floating Pill Input + Submit Bar */}
+                <form
+                  onSubmit={handleSubscribe}
+                  className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-2 sm:p-2 sm:rounded-full sm:bg-white sm:shadow-[0_14px_40px_rgba(5,5,5,0.08)] max-w-xl"
+                >
                   <input
                     type="email"
                     required
-                    aria-label="Email address for Drop List"
+                    aria-label="Email address to Get On The List"
                     placeholder="ENTER YOUR EMAIL *"
                     value={subEmail}
                     onChange={(e) => setSubEmail(e.target.value)}
-                    className="flex-1 px-4 py-4 bg-white border-2 border-[#050505] font-mono-tech text-xs text-[#050505] placeholder:text-black/50 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="flex-1 px-5 py-4 sm:py-3.5 rounded-full bg-white sm:bg-transparent font-mono-tech text-xs text-[#050505] placeholder:text-black/45 focus:outline-none shadow-sm sm:shadow-none"
                   />
                   <MagneticButton
                     type="submit"
                     data-cursor="JOIN"
-                    className="px-6 py-4 bg-[#1D4ED8] text-white hover:bg-[#050505] font-mono-tech text-xs font-bold tracking-[0.18em] uppercase transition-colors cursor-pointer shrink-0"
+                    className="px-7 py-4 sm:py-3.5 rounded-full bg-[#E11D2E] text-white hover:bg-[#050505] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer shrink-0"
                   >
                     JOIN LIST →
                   </MagneticButton>
                 </form>
 
                 {subConfirmed && (
-                  <div className="mt-4 p-3.5 bg-[#050505] text-white font-mono-tech text-xs flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0" />
-                    <span>Confirmed. Watch your inbox for dispatches from {OFFICIAL_EMAIL}.</span>
+                  <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#050505] text-[#F4EFE6] font-mono-tech text-xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#E11D2E] shrink-0" />
+                    <span>Confirmed. Watch for dispatches from {OFFICIAL_EMAIL}.</span>
                   </div>
                 )}
               </div>
-            </div>
 
-            {/* Right: Official Scannable Website QR Card */}
-            <div
-              data-cursor="SCAN QR"
-              className="lg:col-span-5 bg-[#050505] text-white border-4 border-[#050505] p-6 sm:p-8 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#00E5FF] uppercase">
-                    OFFICIAL SITE PASS
-                  </span>
-                  <QrCode className="w-4 h-4 text-white/60" />
-                </div>
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
-                  SCAN FOR INSTANT ACCESS
-                </h3>
-                <p className="mt-2 font-mono-tech text-[11px] text-white/65 leading-relaxed">
-                  Share on flyers, club screens, or group chats to open {SITE_URL.replace('https://', '')}.
-                </p>
+              {/* Sleek Sculpted Dark QR Pass Card */}
+              <div
+                data-cursor="SCAN QR"
+                className="lg:col-span-5 rounded-[32px] bg-[#050505] text-[#F4EFE6] p-6 sm:p-8 shadow-[0_24px_60px_rgba(5,5,5,0.22)] flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#E11D2E] uppercase">
+                      OFFICIAL SITE PASS
+                    </span>
+                    <QrCode className="w-4 h-4 text-white/55" />
+                  </div>
+                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
+                    SCAN FOR INSTANT ACCESS
+                  </h3>
+                  <p className="mt-1.5 font-mono-tech text-[11px] text-[#F4EFE6]/60 leading-relaxed">
+                    Share on flyers, club screens, or group chats to open {SITE_URL.replace('https://', '')}.
+                  </p>
 
-                <div className="mt-5 flex justify-center">
-                  <div className="bg-white p-3 border-2 border-[#1D4ED8]">
-                    <ScannableQR value={SITE_URL} size={164} />
+                  <div className="mt-5 flex justify-center">
+                    <div className="rounded-2xl bg-white p-3.5 shadow-[0_12px_36px_rgba(225,29,46,0.22)]">
+                      <ScannableQR value={SITE_URL} size={156} />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => downloadQrPng(SITE_URL, 'offlist-website-qr.png')}
-                  className="py-3 px-3 bg-white text-[#050505] hover:bg-[#1D4ED8] hover:text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" /> SAVE PNG
-                </button>
-                <button
-                  type="button"
-                  onClick={() => copyText(SITE_URL, 'WEBSITE LINK COPIED', '#1D4ED8')}
-                  className="py-3 px-3 border border-white/35 hover:bg-white hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Copy className="w-3.5 h-3.5" /> COPY LINK
-                </button>
+                <div className="mt-6 grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => downloadQrPng(SITE_URL, 'offlist-website-qr.png')}
+                    className="py-3 px-3 rounded-full bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" /> SAVE PNG
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => copyText(SITE_URL, 'WEBSITE LINK COPIED', BRAND_RED)}
+                    className="py-3 px-3 rounded-full bg-white/[0.08] hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5" /> COPY LINK
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ==================================================================
-            SECTION 7: SEO & FAQ ACCORDION (MATCHES JSON-LD FAQPage)
+            SECTION 8: AIRY BORDERLESS FAQ ACCORDION
         ================================================================== */}
         <section
+          id="faq"
           aria-labelledby="faq-heading"
-          className="bg-[#050505] border-b border-white/15 py-20 sm:py-24"
+          className="py-16 sm:py-24"
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <p className="font-mono-tech text-xs tracking-[0.25em] text-white/55 uppercase mb-2">
+            <p className="font-mono-tech text-[11px] tracking-[0.25em] text-[#E11D2E] uppercase mb-2">
               FREQUENTLY ASKED
             </p>
             <MaskedReveal>
               <h2
                 id="faq-heading"
-                className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight mb-8"
+                className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight mb-8 text-[#F4EFE6]"
               >
                 CHICAGO NIGHTLIFE &amp; DOOR FAQ
               </h2>
             </MaskedReveal>
 
-            <div className="divide-y divide-white/15 border-y border-white/15">
+            <div className="space-y-3">
               {INITIAL_FAQS.map((item, idx) => {
                 const open = openFaqIdx === idx;
                 return (
-                  <div key={idx}>
+                  <div
+                    key={idx}
+                    className={`rounded-3xl transition-colors ${
+                      open
+                        ? 'bg-white/[0.06] border border-white/15'
+                        : 'bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.045]'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => setOpenFaqIdx(open ? -1 : idx)}
                       aria-expanded={open}
-                      className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                      className="w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
-                      <span className="font-display font-bold text-base sm:text-lg uppercase group-hover:text-[#00E5FF] transition-colors">
+                      <span className="font-display font-bold text-base sm:text-lg uppercase text-[#F4EFE6] group-hover:text-[#E11D2E] transition-colors">
                         {item.q}
                       </span>
-                      <ChevronDown
-                        className={`w-5 h-5 shrink-0 transition-transform ${
-                          open ? 'rotate-180 text-[#00E5FF]' : 'text-white/50'
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                          open
+                            ? 'bg-[#E11D2E] text-white rotate-180'
+                            : 'bg-white/[0.08] text-white/60'
                         }`}
-                      />
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </span>
                     </button>
                     {open && (
-                      <p className="pb-5 text-sm sm:text-base text-white/75 leading-relaxed pr-8">
+                      <p className="px-5 sm:px-6 pb-5 text-sm sm:text-base text-[#F4EFE6]/72 leading-relaxed">
                         {item.a}
                       </p>
                     )}
@@ -3483,19 +3465,14 @@ export default function App() {
       </main>
 
       {/* ====================================================================
-          FOOTER (MADE WITH ♥ IN CHICAGO + 5-TAP STEALTH CMS TRIGGER)
+          FOOTER (CLEAN VOLUMETRIC BG + PILL LINKS + MADE WITH ♥ IN CHICAGO)
       ==================================================================== */}
-      <footer className="bg-[#050505] pt-14 pb-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
-          <div className="flex items-center gap-3.5">
-            <OfflistLogoMark className="w-10 h-10" />
-            <div>
-              <div className="font-display font-extrabold text-2xl uppercase tracking-tight">
-                OFFLIST PRESENTS
-              </div>
-              <div className="font-mono-tech text-[11px] text-white/55 mt-0.5">
-                RIVER NORTH · WEST LOOP · GOLD COAST · FULTON MARKET · CHICAGOLAND
-              </div>
+      <footer className="bg-transparent pt-12 pb-10 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div>
+            <OfflistWordmark className="h-8 sm:h-9 w-auto" />
+            <div className="font-mono-tech text-[11px] text-[#F4EFE6]/50 mt-2">
+              RIVER NORTH · WEST LOOP · GOLD COAST · FULTON MARKET · CHICAGO
             </div>
           </div>
 
@@ -3503,13 +3480,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => setQrModalOpen(true)}
-              className="px-4 py-2.5 border border-white/25 hover:border-white font-mono-tech text-xs tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-white/[0.05] border border-white/[0.12] hover:bg-white/[0.12] font-mono-tech text-xs tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5" /> WEBSITE QR
             </button>
             <a
               href={`mailto:${OFFICIAL_EMAIL}`}
-              className="px-4 py-2.5 border border-white/25 hover:border-[#FFB800] hover:text-[#FFB800] font-mono-tech text-xs tracking-wider flex items-center gap-2 transition-colors"
+              className="px-4 py-2.5 rounded-full bg-white/[0.05] border border-white/[0.12] hover:border-[#E11D2E] hover:text-[#E11D2E] font-mono-tech text-xs tracking-wider flex items-center gap-2 transition-colors"
             >
               <Mail className="w-3.5 h-3.5" /> {OFFICIAL_EMAIL}
             </a>
@@ -3517,228 +3494,87 @@ export default function App() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-white text-[#050505] hover:bg-[#FF007A] hover:text-white font-mono-tech text-xs font-bold tracking-wider flex items-center gap-2 transition-colors"
+              className="px-4 py-2.5 rounded-full bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-xs font-bold tracking-wider flex items-center gap-2 transition-colors"
             >
               <Instagram className="w-3.5 h-3.5" /> {INSTAGRAM_HANDLE}
             </a>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[11px] text-white/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[11px] text-[#F4EFE6]/45">
           <span onClick={handleFooterSecretTap} className="select-none cursor-default">
             © 2026 OFFLIST PRESENTS. ALL RIGHTS RESERVED.
           </span>
-          <span className="tracking-[0.2em] uppercase text-white/80">
-            MADE WITH <span className="text-[#FF2E54]">♥</span> IN CHICAGO
+          <span className="tracking-[0.2em] uppercase text-[#F4EFE6]/80">
+            MADE WITH <span className="text-[#E11D2E]">♥</span> IN CHICAGO
           </span>
           <span>21+ WITH VALID GOVERNMENT ID</span>
         </div>
       </footer>
 
       {/* ====================================================================
-          STICKY MOBILE ACTION BAR
+          FLOATING NATIVE-APP MOBILE PILL DOCK
       ==================================================================== */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#050505]/95 backdrop-blur-lg border-t border-white/20 p-2 grid grid-cols-3 gap-2">
+      <div className="sm:hidden fixed bottom-4 inset-x-4 z-40 rounded-full bg-[#0C0C10]/85 backdrop-blur-2xl border border-white/15 p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.85)] grid grid-cols-3 gap-1.5">
         <button
           onClick={() => openRsvp(featuredEvent?.title)}
-          className="py-2.5 bg-[#FF2E54] text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
+          className="py-3 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
         >
           RSVP
         </button>
         <button
           onClick={() => scrollTo('drops')}
-          className="py-2.5 border border-white/30 text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
+          className="py-3 rounded-full bg-white/[0.06] text-[#F4EFE6] font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
         >
-          DROPS
+          EVENTS
         </button>
         <button
-          onClick={() => setDeckOpen((v) => !v)}
-          className="py-2.5 border border-white/30 text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase flex items-center justify-center gap-1 cursor-pointer"
+          onClick={() => scrollTo('packages')}
+          className="py-3 rounded-full bg-white/[0.06] text-[#F4EFE6] font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5" /> DECK
+          INQUIRE
         </button>
       </div>
 
       {/* ====================================================================
-          FLOATING DJ DMX LIGHTING & LIVE DECK CONSOLE (PIONEER-STYLE MINI)
-      ==================================================================== */}
-      <div className="fixed bottom-16 sm:bottom-5 right-3 sm:right-5 z-40 flex flex-col items-end">
-        {deckOpen && (
-          <div className="mb-2.5 w-[310px] sm:w-[340px] bg-[#07070A]/95 backdrop-blur-xl border-2 border-white/30 shadow-2xl p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-white/15 pb-2.5">
-              <div className="flex items-center gap-2">
-                <Disc3
-                  className="w-4 h-4 animate-cdj-spin"
-                  style={{ color: activeDeck.color }}
-                />
-                <span className="font-mono-tech text-[11px] font-bold tracking-widest uppercase">
-                  DJ LIGHTING &amp; DECK
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDeckOpen(false)}
-                className="p-1 text-white/60 hover:text-white cursor-pointer"
-                aria-label="Collapse DJ Console"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div>
-              <div className="font-mono-tech text-[9px] tracking-[0.2em] text-white/55 uppercase mb-1.5">
-                DMX LIGHTING SCENE
-              </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                {LIGHTING_SCENES.map((sc) => {
-                  const active = lightingScene === sc;
-                  return (
-                    <button
-                      key={sc}
-                      type="button"
-                      onClick={() => setLightingScene(sc)}
-                      className={`py-1.5 px-2 font-mono-tech text-[10px] font-bold tracking-wider uppercase border transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-white text-[#050505] border-white'
-                          : 'bg-black/60 text-white/75 border-white/20 hover:border-white/60'
-                      }`}
-                    >
-                      {sc}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <div className="font-mono-tech text-[9px] tracking-[0.2em] text-white/55 uppercase mb-1.5">
-                GENRE &amp; TEMPO DECK
-              </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                {DJ_DECK_PRESETS.map((preset) => {
-                  const active = activeDeck.id === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => selectDeckPreset(preset)}
-                      className={`py-2 px-2 text-left border transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-white/10 border-white text-white'
-                          : 'bg-black/60 border-white/15 text-white/65 hover:border-white/40'
-                      }`}
-                    >
-                      <div className="font-mono-tech text-[10px] font-bold truncate">
-                        {preset.shortName}
-                      </div>
-                      <div
-                        className="font-mono-tech text-[9px] font-bold mt-0.5"
-                        style={{ color: preset.color }}
-                      >
-                        {preset.bpm} BPM
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex items-end gap-0.5 h-6 bg-black/70 border border-white/15 px-1.5 py-1">
-              {eqBars.slice(0, 16).map((val, idx) => (
-                <div
-                  key={idx}
-                  className="flex-1 transition-all duration-100"
-                  style={{
-                    height: `${Math.max(15, val)}%`,
-                    backgroundColor: lightingScene === 'PURE B&W' ? '#FFFFFF' : activeDeck.color
-                  }}
-                />
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <MagneticButton
-                type="button"
-                onClick={triggerClubDrop}
-                className="py-2.5 px-2 font-mono-tech text-[10px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: dropActive ? '#FFFFFF' : activeDeck.color,
-                  color: dropActive || activeDeck.color === '#00E5FF' ? '#050505' : '#FFFFFF'
-                }}
-              >
-                <Zap className="w-3.5 h-3.5" />
-                {dropActive ? 'DROPPING!' : 'TRIGGER DROP'}
-              </MagneticButton>
-
-              <button
-                type="button"
-                onClick={toggleClubSound}
-                className={`py-2.5 px-2 border font-mono-tech text-[10px] font-bold tracking-widest uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  soundOn
-                    ? 'bg-white text-[#050505] border-white'
-                    : 'bg-black/60 text-white border-white/30 hover:border-white'
-                }`}
-              >
-                {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                {soundOn ? 'SOUND: ON' : 'PLAY GROOVE'}
-              </button>
-            </div>
-          </div>
-        )}
-
-        <button
-          type="button"
-          data-cursor="DJ DECK"
-          onClick={() => setDeckOpen((v) => !v)}
-          className="hidden sm:flex items-center gap-2.5 px-4 py-2.5 bg-[#07070A]/90 backdrop-blur-xl border border-white/30 hover:border-white shadow-2xl font-mono-tech text-[11px] font-bold tracking-wider uppercase cursor-pointer"
-          aria-expanded={deckOpen}
-        >
-          <span
-            className="w-2 h-2 rounded-full"
-            style={{ backgroundColor: lightingScene === 'PURE B&W' ? '#FFFFFF' : activeDeck.color }}
-          />
-          <span>DJ DECK · {activeDeck.bpm} BPM</span>
-          <SlidersHorizontal className="w-3.5 h-3.5 text-white/70" />
-        </button>
-      </div>
-
-      {/* ====================================================================
-          WEBSITE QR PASS MODAL
+          WEBSITE QR PASS BOTTOM SHEET / MODAL
       ==================================================================== */}
       {qrModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center sm:p-4"
           onClick={() => setQrModalOpen(false)}
         >
           <div
-            className="modal-shutter w-full max-w-sm bg-[#050505] border-2 border-white p-6 text-center relative"
+            className="modal-sheet w-full sm:max-w-sm rounded-t-[32px] sm:rounded-[32px] bg-[#0B0B0F] border-t sm:border border-white/15 p-6 pb-8 sm:pb-6 text-center relative"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="sm:hidden w-10 h-1 rounded-full bg-white/25 mx-auto mb-5" />
             <button
               onClick={() => setQrModalOpen(false)}
-              className="absolute top-3 right-3 p-2 border border-white/25 hover:bg-white hover:text-[#050505] cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/[0.08] hover:bg-[#F4EFE6] hover:text-[#050505] flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Close Website QR Modal"
             >
               <X className="w-4 h-4" />
             </button>
-            <OfflistLogoMark className="w-9 h-9 mx-auto mb-3" />
-            <h3 className="font-display font-extrabold text-2xl uppercase">OFFLIST PRESENTS</h3>
-            <p className="font-mono-tech text-[11px] text-white/60 mt-1 mb-5">
+            <div className="flex justify-center mb-3">
+              <OfflistWordmark className="h-7 w-auto" showPresents={false} />
+            </div>
+            <p className="font-mono-tech text-[11px] text-[#F4EFE6]/60 mt-1 mb-5">
               SCAN TO OPEN OFFLISTPRESENTS.COM
             </p>
-            <div className="bg-white p-4 inline-block border-2 border-[#00E5FF]">
-              <ScannableQR value={SITE_URL} size={210} />
+            <div className="rounded-2xl bg-white p-4 inline-block shadow-[0_12px_36px_rgba(225,29,46,0.22)]">
+              <ScannableQR value={SITE_URL} size={200} />
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <div className="mt-6 grid grid-cols-2 gap-2.5">
               <button
                 onClick={() => downloadQrPng(SITE_URL, 'offlist-website-qr.png')}
-                className="py-3 bg-white text-[#050505] hover:bg-[#00E5FF] font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-3.5 rounded-full bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Download className="w-3.5 h-3.5" /> PNG
               </button>
               <button
-                onClick={() => copyText(SITE_URL, 'SITE URL COPIED', '#00E5FF')}
-                className="py-3 border border-white/30 hover:border-white font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer"
+                onClick={() => copyText(SITE_URL, 'SITE URL COPIED', BRAND_RED)}
+                className="py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Copy className="w-3.5 h-3.5" /> COPY LINK
               </button>
@@ -3748,76 +3584,77 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          EVENT DETAILS MODAL
+          EVENT DETAILS BOTTOM SHEET / MODAL
       ==================================================================== */}
       {detailEvent && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center sm:p-4 overflow-y-auto"
           onClick={() => setDetailEvent(null)}
         >
           <div
-            className="modal-shutter w-full max-w-xl bg-[#0B0B0D] border-2 border-white overflow-hidden my-8"
+            className="modal-sheet w-full sm:max-w-xl rounded-t-[32px] sm:rounded-[32px] bg-[#0B0B0F] border-t sm:border border-white/15 overflow-hidden sm:my-8 max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] border-b border-white/20 bg-[#050507]">
+            <div className="relative aspect-[16/9] bg-[#050507]">
               <ClubImage
                 src={detailEvent.bannerUrl}
                 alt={detailEvent.title}
                 fallbackIndex={0}
-                accent="#00E5FF"
+                accent={BRAND_RED}
                 className="w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-black/30" />
               <button
                 onClick={() => setDetailEvent(null)}
-                className="absolute top-3 right-3 p-2 bg-black/80 border border-white text-white hover:bg-white hover:text-[#050505] cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:bg-[#F4EFE6] hover:text-[#050505] flex items-center justify-center cursor-pointer"
                 aria-label="Close Event Details"
               >
                 <X className="w-4 h-4" />
               </button>
-              <span className="absolute bottom-3 left-3 px-2.5 py-1 bg-[#00E5FF] text-[#050505] font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+              <span className="absolute bottom-3 left-5 px-3 py-1 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase">
                 {detailEvent.genreLabel || detailEvent.genre}
               </span>
             </div>
 
-            <div className="p-6 space-y-4">
+            <div className="p-6 pb-8 sm:pb-6 space-y-4">
               <div>
-                <div className="font-mono-tech text-[11px] text-[#00E5FF] uppercase">
+                <div className="font-mono-tech text-[11px] text-[#E11D2E] uppercase">
                   {detailEvent.date} · {detailEvent.time} · 21+
                 </div>
-                <h3 className="font-display font-extrabold text-3xl uppercase mt-1">
+                <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase mt-1 text-[#F4EFE6]">
                   {detailEvent.title}
                 </h3>
               </div>
 
-              <div className="space-y-2 font-mono-tech text-xs text-white/85">
+              <div className="space-y-2 font-mono-tech text-xs text-[#F4EFE6]/85">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#E11D2E] shrink-0" />
                   <span>
                     {detailEvent.venue} — {detailEvent.address}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Music className="w-4 h-4 text-[#FF007A] shrink-0" />
+                  <Music className="w-4 h-4 text-[#E11D2E] shrink-0" />
                   <span>LINEUP: {detailEvent.lineup}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FFB800] shrink-0" />
+                  <Sparkles className="w-4 h-4 text-[#F4EFE6] shrink-0" />
                   <span>DRESS CODE: {detailEvent.dressCode}</span>
                 </div>
               </div>
 
-              <p className="text-sm text-white/75 leading-relaxed">{detailEvent.description}</p>
+              <p className="text-sm text-[#F4EFE6]/72 leading-relaxed">{detailEvent.description}</p>
 
               <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   onClick={() => openRsvp(detailEvent.title)}
-                  className="py-3.5 px-3 bg-[#00E5FF] text-[#050505] hover:bg-white font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
+                  className="py-3.5 px-4 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer transition-colors"
                 >
                   PRIORITY RSVP
                 </button>
                 <button
                   onClick={() => handleShareEvent(detailEvent)}
-                  className="py-3.5 px-3 border border-white/35 hover:border-[#00E5FF] font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
+                  className="py-3.5 px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.16] font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer transition-colors"
                 >
                   COPY INVITE
                 </button>
@@ -3826,7 +3663,7 @@ export default function App() {
                     href={detailEvent.ticketUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3.5 px-3 border border-white text-white hover:bg-white hover:text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1 transition-colors"
+                    className="py-3.5 px-4 rounded-full bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-1 transition-colors"
                   >
                     TICKETS <ArrowUpRight className="w-4 h-4" />
                   </a>
@@ -3838,20 +3675,21 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          PRIORITY RSVP MODAL + 3D HOLOGRAPHIC SCANNABLE QR PASS
+          PRIORITY RSVP BOTTOM SHEET + 3D SCANNABLE QR PASS
       ==================================================================== */}
       {rsvpModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center sm:p-4 overflow-y-auto"
           onClick={() => setRsvpModalOpen(false)}
         >
           <div
-            className="modal-shutter w-full max-w-lg bg-[#0B0B0D] border-2 border-white p-6 sm:p-8 relative my-8"
+            className="modal-sheet w-full sm:max-w-lg rounded-t-[32px] sm:rounded-[32px] bg-[#0B0B0F] border-t sm:border border-white/15 p-6 sm:p-8 pb-8 relative sm:my-8 max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="sm:hidden w-10 h-1 rounded-full bg-white/25 mx-auto mb-5" />
             <button
               onClick={() => setRsvpModalOpen(false)}
-              className="absolute top-4 right-4 p-2 border border-white/25 hover:bg-white hover:text-[#050505] cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/[0.08] hover:bg-[#F4EFE6] hover:text-[#050505] flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Close RSVP Modal"
             >
               <X className="w-4 h-4" />
@@ -3859,25 +3697,28 @@ export default function App() {
 
             {!generatedPass ? (
               <form onSubmit={handleRsvpSubmit} className="space-y-4">
-                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#FF2E54] uppercase">
+                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#E11D2E] uppercase">
                   PRIORITY REGISTRATION
                 </p>
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase">
+                <h3 className="font-display font-extrabold text-2xl sm:text-3xl uppercase text-[#F4EFE6]">
                   LOCK YOUR OFFLIST PASS
                 </h3>
 
                 <div>
-                  <label htmlFor="rsvp-event" className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1">
+                  <label
+                    htmlFor="rsvp-event"
+                    className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                  >
                     SELECT EVENT
                   </label>
                   <select
                     id="rsvp-event"
                     value={rsvpForm.eventTitle}
                     onChange={(e) => setRsvpForm({ ...rsvpForm, eventTitle: e.target.value })}
-                    className="w-full bg-[#050505] border border-white/30 px-3.5 py-3 font-mono-tech text-xs text-white focus:border-[#FF2E54] focus:outline-none"
+                    className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 font-mono-tech text-xs text-[#F4EFE6] focus:border-[#E11D2E] focus:outline-none"
                   >
                     {events.map((ev) => (
-                      <option key={ev.id} value={ev.title}>
+                      <option key={ev.id} value={ev.title} className="bg-[#0A0A0D]">
                         {ev.title} ({ev.date})
                       </option>
                     ))}
@@ -3886,7 +3727,10 @@ export default function App() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="rsvp-name" className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1">
+                    <label
+                      htmlFor="rsvp-name"
+                      className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                    >
                       FULL NAME *
                     </label>
                     <input
@@ -3896,11 +3740,14 @@ export default function App() {
                       placeholder="Aanya Sharma"
                       value={rsvpForm.name}
                       onChange={(e) => setRsvpForm({ ...rsvpForm, name: e.target.value })}
-                      className="w-full bg-[#050505] border border-white/30 px-3.5 py-3 text-sm text-white focus:border-[#FF2E54] focus:outline-none"
+                      className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3 text-sm text-[#F4EFE6] placeholder:text-white/35 focus:border-[#E11D2E] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="rsvp-email" className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1">
+                    <label
+                      htmlFor="rsvp-email"
+                      className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                    >
                       EMAIL *
                     </label>
                     <input
@@ -3910,14 +3757,17 @@ export default function App() {
                       placeholder="you@domain.com"
                       value={rsvpForm.email}
                       onChange={(e) => setRsvpForm({ ...rsvpForm, email: e.target.value })}
-                      className="w-full bg-[#050505] border border-white/30 px-3.5 py-3 text-sm text-white focus:border-[#FF2E54] focus:outline-none"
+                      className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3 text-sm text-[#F4EFE6] placeholder:text-white/35 focus:border-[#E11D2E] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="rsvp-phone" className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1">
+                    <label
+                      htmlFor="rsvp-phone"
+                      className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                    >
                       PHONE (OPTIONAL)
                     </label>
                     <input
@@ -3926,21 +3776,24 @@ export default function App() {
                       placeholder="312-555-0199"
                       value={rsvpForm.phone}
                       onChange={(e) => setRsvpForm({ ...rsvpForm, phone: e.target.value })}
-                      className="w-full bg-[#050505] border border-white/30 px-3.5 py-3 text-sm text-white focus:border-[#FF2E54] focus:outline-none"
+                      className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3 text-sm text-[#F4EFE6] placeholder:text-white/35 focus:border-[#E11D2E] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="rsvp-vibe" className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1">
-                      MUSIC VIBE
+                    <label
+                      htmlFor="rsvp-vibe"
+                      className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1"
+                    >
+                      FAVORITE NIGHT
                     </label>
                     <select
                       id="rsvp-vibe"
                       value={rsvpForm.vibe}
                       onChange={(e) => setRsvpForm({ ...rsvpForm, vibe: e.target.value })}
-                      className="w-full bg-[#050505] border border-white/30 px-3.5 py-3 font-mono-tech text-xs text-white focus:border-[#FF2E54] focus:outline-none"
+                      className="w-full rounded-2xl bg-white/[0.06] border border-white/[0.12] px-4 py-3.5 font-mono-tech text-xs text-[#F4EFE6] focus:border-[#E11D2E] focus:outline-none"
                     >
-                      {['Bollywood', 'House & Afro', 'Hip-Hop', 'All-Access'].map((v) => (
-                        <option key={v} value={v}>
+                      {['House', 'Bollywood', 'Bar Crawl', 'Hip-Hop', 'Day Party'].map((v) => (
+                        <option key={v} value={v} className="bg-[#0A0A0D]">
                           {v}
                         </option>
                       ))}
@@ -3949,7 +3802,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <span className="block font-mono-tech text-[10px] tracking-widest text-white/60 uppercase mb-1.5">
+                  <span className="block font-mono-tech text-[10px] tracking-widest text-[#F4EFE6]/55 uppercase mb-1.5 pl-1">
                     ADDITIONAL GUESTS
                   </span>
                   <div className="grid grid-cols-5 gap-2">
@@ -3958,10 +3811,10 @@ export default function App() {
                         key={sz}
                         type="button"
                         onClick={() => setRsvpForm({ ...rsvpForm, partySize: sz })}
-                        className={`py-2.5 font-mono-tech text-xs font-bold border transition-colors cursor-pointer ${
+                        className={`py-2.5 rounded-full font-mono-tech text-xs font-bold transition-colors cursor-pointer ${
                           rsvpForm.partySize === sz
-                            ? 'bg-[#FF2E54] text-white border-[#FF2E54]'
-                            : 'bg-[#050505] text-white border-white/25 hover:border-white'
+                            ? 'bg-[#E11D2E] text-white'
+                            : 'bg-white/[0.06] text-[#F4EFE6] border border-white/10 hover:bg-white/[0.12]'
                         }`}
                       >
                         {sz}
@@ -3973,7 +3826,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={rsvpSubmitting}
-                  className="w-full py-4 bg-[#FF2E54] text-white hover:bg-white hover:text-[#050505] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase transition-colors cursor-pointer"
+                  className="w-full py-4 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs font-bold tracking-[0.2em] uppercase transition-colors cursor-pointer"
                 >
                   {rsvpSubmitting ? 'GENERATING SCANNABLE PASS...' : 'CONFIRM PRIORITY RSVP'}
                 </button>
@@ -3981,7 +3834,7 @@ export default function App() {
             ) : (
               <div className="space-y-5">
                 <div className="text-center">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FF2E54] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[10px] font-bold tracking-widest uppercase">
                     <CheckCircle2 className="w-3.5 h-3.5" /> SCANNABLE PASS ACTIVE
                   </span>
                 </div>
@@ -3997,22 +3850,17 @@ export default function App() {
                   style={{
                     transform: `perspective(900px) rotateX(${passTilt.y}deg) rotateY(${passTilt.x}deg)`
                   }}
-                  className="p-[2px] holo-border transition-transform duration-150"
+                  className="p-[2px] rounded-[26px] holo-border transition-transform duration-150"
                 >
-                  <div className="bg-[#050505] bg-dot-dark p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-3 border-b border-white/20 pb-4">
-                      <div className="flex items-center gap-2.5">
-                        <OfflistLogoMark className="w-7 h-7" />
-                        <div>
-                          <div className="font-display font-extrabold text-lg uppercase leading-none">
-                            OFFLIST PASS
-                          </div>
-                          <div className="font-mono-tech text-[10px] text-white/60 uppercase mt-1">
-                            {generatedPass.eventTitle}
-                          </div>
+                  <div className="rounded-[24px] bg-[#050505] p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-4">
+                      <div>
+                        <OfflistWordmark className="h-6 w-auto" showPresents={false} />
+                        <div className="font-mono-tech text-[10px] text-[#F4EFE6]/60 uppercase mt-1.5">
+                          {generatedPass.eventTitle}
                         </div>
                       </div>
-                      <span className="font-mono-tech text-xs font-bold px-2 py-1 bg-white text-[#050505] shrink-0">
+                      <span className="font-mono-tech text-xs font-bold px-3 py-1 rounded-full bg-[#F4EFE6] text-[#050505] shrink-0">
                         {generatedPass.id}
                       </span>
                     </div>
@@ -4021,26 +3869,25 @@ export default function App() {
                       <div className="space-y-2 font-mono-tech text-xs">
                         <div>
                           <span className="text-white/45 block text-[9px]">GUEST</span>
-                          <span className="font-bold text-base uppercase">{generatedPass.name}</span>
+                          <span className="font-bold text-base uppercase text-[#F4EFE6]">
+                            {generatedPass.name}
+                          </span>
                         </div>
                         <div>
                           <span className="text-white/45 block text-[9px]">DATE &amp; VENUE</span>
-                          <span>
+                          <span className="text-[#F4EFE6]/90">
                             {generatedPass.eventDate} · {generatedPass.venue}
                           </span>
                         </div>
                         <div>
                           <span className="text-white/45 block text-[9px]">PARTY / VIBE</span>
-                          <span className="text-[#00E5FF]">
+                          <span className="text-[#E11D2E]">
                             {generatedPass.partySize} · {generatedPass.vibe.toUpperCase()}
                           </span>
                         </div>
                       </div>
-                      <div className="bg-white p-1.5 shrink-0">
-                        <ScannableQR
-                          value={`${SITE_URL}/?pass=${generatedPass.id}`}
-                          size={96}
-                        />
+                      <div className="rounded-xl bg-white p-1.5 shrink-0">
+                        <ScannableQR value={`${SITE_URL}/?pass=${generatedPass.id}`} size={96} />
                       </div>
                     </div>
                   </div>
@@ -4055,29 +3902,29 @@ export default function App() {
                         `offlist-pass-${generatedPass.id}.png`
                       )
                     }
-                    className="flex-1 py-2.5 bg-white text-[#050505] hover:bg-[#00E5FF] font-mono-tech text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 py-3 rounded-full bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" /> SAVE QR PNG
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowEmailPreview((v) => !v)}
-                    className="flex-1 py-2.5 border border-white/30 hover:border-white font-mono-tech text-[11px] font-bold uppercase cursor-pointer"
+                    className="flex-1 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] font-mono-tech text-[11px] font-bold uppercase cursor-pointer transition-colors"
                   >
                     {showEmailPreview ? 'HIDE EMAIL PREVIEW' : 'VIEW AUTO-EMAIL'}
                   </button>
                 </div>
 
                 {showEmailPreview && (
-                  <div className="bg-[#050505] border border-white/25 p-4 font-mono-tech text-[11px] space-y-2 text-white/80">
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/[0.12] p-4 font-mono-tech text-[11px] space-y-2 text-[#F4EFE6]/80">
                     <div>
-                      <strong className="text-white">FROM:</strong> {OFFICIAL_EMAIL}
+                      <strong className="text-[#F4EFE6]">FROM:</strong> {OFFICIAL_EMAIL}
                     </div>
                     <div>
-                      <strong className="text-white">SUBJECT:</strong>{' '}
+                      <strong className="text-[#F4EFE6]">SUBJECT:</strong>{' '}
                       {emailTemplate.subject.replace('{{PASS_CODE}}', generatedPass.id)}
                     </div>
-                    <p className="text-white/70 pt-2 border-t border-white/15 leading-relaxed">
+                    <p className="text-[#F4EFE6]/70 pt-2 border-t border-white/10 leading-relaxed">
                       {emailTemplate.body}
                     </p>
                   </div>
@@ -4093,16 +3940,16 @@ export default function App() {
       ==================================================================== */}
       {lightboxIdx !== null && archive[lightboxIdx] && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-lg flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6"
           onClick={() => setLightboxIdx(null)}
         >
           <div
-            className="modal-shutter max-w-4xl w-full bg-[#050505] border-2 border-white overflow-hidden relative"
+            className="modal-sheet max-w-4xl w-full rounded-[28px] bg-[#08080B] border border-white/15 overflow-hidden relative shadow-[0_32px_90px_rgba(0,0,0,0.9)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setLightboxIdx(null)}
-              className="absolute top-3 right-3 z-10 p-2 bg-black/80 border border-white text-white hover:bg-white hover:text-[#050505] cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white hover:bg-[#F4EFE6] hover:text-[#050505] flex items-center justify-center cursor-pointer"
               aria-label="Close Lightbox"
             >
               <X className="w-5 h-5" />
@@ -4110,14 +3957,14 @@ export default function App() {
 
             <button
               onClick={() => setLightboxIdx((lightboxIdx - 1 + archive.length) % archive.length)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2.5 bg-black/80 border border-white/40 hover:border-[#FF007A] text-white cursor-pointer"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md border border-white/20 hover:border-[#E11D2E] text-white flex items-center justify-center cursor-pointer"
               aria-label="Previous photo"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => setLightboxIdx((lightboxIdx + 1) % archive.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2.5 bg-black/80 border border-white/40 hover:border-[#FF007A] text-white cursor-pointer"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md border border-white/20 hover:border-[#E11D2E] text-white flex items-center justify-center cursor-pointer"
               aria-label="Next photo"
             >
               <ChevronRight className="w-5 h-5" />
@@ -4126,15 +3973,15 @@ export default function App() {
               src={archive[lightboxIdx].url}
               alt={archive[lightboxIdx].caption}
               fallbackIndex={lightboxIdx + 1}
-              accent="#FF007A"
-              className="w-full max-h-[74vh] object-contain bg-black"
+              accent={BRAND_RED}
+              className="w-full max-h-[72vh] object-contain bg-black"
             />
-            <div className="p-4 border-t border-white/20 flex items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div className="font-display font-bold text-lg uppercase">
+                <div className="font-display font-bold text-base sm:text-lg uppercase text-[#F4EFE6]">
                   {archive[lightboxIdx].caption}
                 </div>
-                <div className="font-mono-tech text-xs text-white/60">
+                <div className="font-mono-tech text-xs text-[#F4EFE6]/55">
                   {archive[lightboxIdx].date} · {lightboxIdx + 1} / {archive.length}
                 </div>
               </div>
@@ -4142,7 +3989,7 @@ export default function App() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-[#FF007A] text-white font-mono-tech text-xs font-bold uppercase flex items-center gap-1.5 shrink-0"
+                className="px-4 py-2.5 rounded-full bg-[#E11D2E] text-white font-mono-tech text-xs font-bold uppercase flex items-center justify-center gap-1.5 shrink-0"
               >
                 <Instagram className="w-3.5 h-3.5" /> {INSTAGRAM_HANDLE}
               </a>
@@ -4158,8 +4005,8 @@ export default function App() {
         <div className="fixed inset-0 z-50 bg-[#050505]/98 backdrop-blur-xl overflow-y-auto">
           <div className="sticky top-0 z-20 bg-[#050505] border-b border-white/20 px-4 sm:px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-[#00E5FF]" />
-              <span className="font-display font-extrabold text-lg uppercase">
+              <Shield className="w-5 h-5 text-[#E11D2E]" />
+              <span className="font-display font-extrabold text-lg uppercase text-[#F4EFE6]">
                 OFFLIST INTERNAL STUDIO
               </span>
             </div>
@@ -4169,7 +4016,7 @@ export default function App() {
                 setPinInput('');
                 setPinError(false);
               }}
-              className="px-3.5 py-1.5 border border-white/30 hover:bg-white hover:text-[#050505] font-mono-tech text-xs uppercase flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 border border-white/30 hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs uppercase flex items-center gap-1.5 cursor-pointer"
             >
               CLOSE <X className="w-4 h-4" />
             </button>
@@ -4177,9 +4024,9 @@ export default function App() {
 
           {!cmsUnlocked ? (
             <div className="max-w-sm mx-auto px-4 py-28">
-              <div className="border-2 border-white bg-[#050505] p-8 text-center space-y-6">
-                <Lock className="w-8 h-8 mx-auto text-white" />
-                <div className="font-mono-tech text-xs tracking-[0.25em] uppercase text-white/70">
+              <div className="border-2 border-[#F4EFE6] bg-[#050505] p-8 text-center space-y-6">
+                <Lock className="w-8 h-8 mx-auto text-[#F4EFE6]" />
+                <div className="font-mono-tech text-xs tracking-[0.25em] uppercase text-[#F4EFE6]/70">
                   AUTHORIZATION REQUIRED
                 </div>
                 <form
@@ -4207,12 +4054,14 @@ export default function App() {
                       setPinError(false);
                     }}
                     className={`w-full bg-[#050505] border px-4 py-3 text-center font-mono-tech text-sm tracking-[0.35em] focus:outline-none ${
-                      pinError ? 'border-[#FF2E54] text-[#FF2E54]' : 'border-white/40 focus:border-[#00E5FF]'
+                      pinError
+                        ? 'border-[#E11D2E] text-[#E11D2E]'
+                        : 'border-white/40 focus:border-[#E11D2E]'
                     }`}
                   />
                   <button
                     type="submit"
-                    className="w-full py-3 bg-white text-[#050505] hover:bg-[#00E5FF] font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
+                    className="w-full py-3 bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
                   >
                     UNLOCK
                   </button>
@@ -4223,7 +4072,7 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
               <div className="flex flex-wrap gap-2 pb-6 mb-8 border-b border-white/15">
                 {[
-                  { id: 'drops', label: 'DROPS', icon: Calendar },
+                  { id: 'drops', label: 'EVENTS', icon: Calendar },
                   { id: 'archive', label: 'ARCHIVE', icon: ImageIcon },
                   { id: 'crm', label: 'GUESTLIST & CRM', icon: Database },
                   { id: 'email', label: 'AUTO-EMAIL', icon: Mail },
@@ -4237,8 +4086,8 @@ export default function App() {
                       onClick={() => setCmsTab(t.id)}
                       className={`px-4 py-2.5 font-mono-tech text-[11px] font-bold tracking-widest uppercase border flex items-center gap-2 cursor-pointer ${
                         active
-                          ? 'bg-[#00E5FF] text-[#050505] border-[#00E5FF]'
-                          : 'bg-[#050505] text-white/75 border-white/20 hover:border-white'
+                          ? 'bg-[#E11D2E] text-white border-[#E11D2E]'
+                          : 'bg-[#050505] text-[#F4EFE6]/75 border-white/20 hover:border-white'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" /> {t.label}
@@ -4254,12 +4103,12 @@ export default function App() {
                     className="lg:col-span-5 bg-[#0B0B0D] border border-white/20 p-6 space-y-3"
                   >
                     <div className="font-display font-bold text-xl uppercase flex items-center justify-between">
-                      <span>{editingEventId ? 'EDIT DROP' : 'CREATE DROP'}</span>
+                      <span>{editingEventId ? 'EDIT EVENT' : 'CREATE EVENT'}</span>
                       {editingEventId && (
                         <button
                           type="button"
                           onClick={() => setEditingEventId(null)}
-                          className="font-mono-tech text-[10px] text-[#FF2E54] cursor-pointer"
+                          className="font-mono-tech text-[10px] text-[#E11D2E] cursor-pointer"
                         >
                           CANCEL
                         </button>
@@ -4279,14 +4128,14 @@ export default function App() {
                         onChange={(e) => setEventDraft({ ...eventDraft, genre: e.target.value })}
                         className="bg-[#050505] border border-white/25 px-3 py-2.5 text-xs font-mono-tech"
                       >
+                        <option value="HOUSE">HOUSE</option>
                         <option value="BOLLYWOOD">BOLLYWOOD</option>
-                        <option value="HOUSE & AFRO">HOUSE &amp; AFRO</option>
+                        <option value="BAR CRAWLS">BAR CRAWLS</option>
                         <option value="HIP-HOP">HIP-HOP</option>
-                        <option value="ALL-ACCESS">ALL-ACCESS</option>
                       </select>
                       <input
                         type="text"
-                        placeholder="DISTRICT"
+                        placeholder="CHICAGO DISTRICT"
                         value={eventDraft.district}
                         onChange={(e) => setEventDraft({ ...eventDraft, district: e.target.value })}
                         className="bg-[#050505] border border-white/25 px-3 py-2.5 text-xs font-mono-tech"
@@ -4332,21 +4181,21 @@ export default function App() {
                       className="w-full bg-[#050505] border border-white/25 px-3 py-2 text-xs"
                     />
                     <div className="border border-dashed border-white/30 p-3 bg-[#050505] space-y-2">
-                      <div className="font-mono-tech text-[10px] text-[#00E5FF] uppercase">
+                      <div className="font-mono-tech text-[10px] text-[#E11D2E] uppercase">
                         UPLOAD BANNER IMAGE
                       </div>
                       <input
                         type="file"
                         accept="image/*"
                         onChange={(e) => handleBannerUpload(e.target.files?.[0])}
-                        className="w-full font-mono-tech text-[11px] text-white/75"
+                        className="w-full font-mono-tech text-[11px] text-[#F4EFE6]/75"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="w-full py-3.5 bg-[#00E5FF] text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
+                      className="w-full py-3.5 bg-[#E11D2E] text-white font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer"
                     >
-                      {editingEventId ? 'SAVE CHANGES' : '+ PUBLISH DROP'}
+                      {editingEventId ? 'SAVE CHANGES' : '+ PUBLISH EVENT'}
                     </button>
                   </form>
 
@@ -4361,7 +4210,7 @@ export default function App() {
                             src={ev.bannerUrl}
                             alt={ev.title}
                             fallbackIndex={0}
-                            accent="#00E5FF"
+                            accent={BRAND_RED}
                             className="w-16 h-16 object-cover border border-white/20 shrink-0"
                           />
                           <div>
@@ -4370,12 +4219,12 @@ export default function App() {
                                 {ev.title}
                               </span>
                               {ev.featured && (
-                                <span className="px-2 py-0.5 bg-[#FF2E54] text-white font-mono-tech text-[9px] font-bold">
+                                <span className="px-2 py-0.5 bg-[#E11D2E] text-white font-mono-tech text-[9px] font-bold">
                                   HERO
                                 </span>
                               )}
                             </div>
-                            <div className="font-mono-tech text-[11px] text-white/60">
+                            <div className="font-mono-tech text-[11px] text-[#F4EFE6]/60">
                               {ev.genre} · {ev.date} · {ev.venue}
                             </div>
                           </div>
@@ -4388,7 +4237,7 @@ export default function App() {
                                 prev.map((item) => ({ ...item, featured: item.id === ev.id }))
                               )
                             }
-                            className="p-2 border border-white/20 hover:border-[#FFB800] hover:text-[#FFB800] cursor-pointer"
+                            className="p-2 border border-white/20 hover:border-[#F4EFE6] cursor-pointer"
                             title="Set Featured Hero"
                           >
                             <Star className="w-4 h-4" />
@@ -4398,14 +4247,14 @@ export default function App() {
                               setEditingEventId(ev.id);
                               setEventDraft({ ...ev });
                             }}
-                            className="p-2 border border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF] cursor-pointer"
+                            className="p-2 border border-white/20 hover:border-[#F4EFE6] cursor-pointer"
                             title="Edit"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => setEvents((prev) => prev.filter((i) => i.id !== ev.id))}
-                            className="p-2 border border-white/20 hover:border-[#FF2E54] hover:text-[#FF2E54] cursor-pointer"
+                            className="p-2 border border-white/20 hover:border-[#E11D2E] hover:text-[#E11D2E] cursor-pointer"
                             title="Delete"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -4433,13 +4282,14 @@ export default function App() {
                         onChange={(e) => setNewArchiveCategory(e.target.value)}
                         className="bg-[#050505] border border-white/25 px-3 py-2.5 font-mono-tech text-xs"
                       >
+                        <option value="NIGHTLIFE">NIGHTLIFE</option>
                         <option value="BOLLYWOOD">BOLLYWOOD</option>
                         <option value="HOUSE">HOUSE</option>
-                        <option value="HIP-HOP">HIP-HOP</option>
-                        <option value="CROWD">CROWD</option>
+                        <option value="BAR CRAWL">BAR CRAWL</option>
+                        <option value="PRODUCTION">PRODUCTION</option>
                       </select>
                     </div>
-                    <label className="px-5 py-3 bg-[#FF007A] text-white font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer flex items-center gap-2 shrink-0">
+                    <label className="px-5 py-3 bg-[#E11D2E] text-white font-mono-tech text-xs font-bold tracking-widest uppercase cursor-pointer flex items-center gap-2 shrink-0">
                       <Upload className="w-4 h-4" /> UPLOAD PHOTOS
                       <input
                         type="file"
@@ -4458,7 +4308,7 @@ export default function App() {
                           src={photo.url}
                           alt={photo.caption}
                           fallbackIndex={idx + 1}
-                          accent="#FF007A"
+                          accent={BRAND_RED}
                           className="w-full h-44 object-cover grayscale hover:grayscale-0 transition-all"
                         />
                         <div className="p-2.5 flex items-center justify-between gap-2">
@@ -4468,7 +4318,7 @@ export default function App() {
                           </div>
                           <button
                             onClick={() => setArchive((prev) => prev.filter((p) => p.id !== photo.id))}
-                            className="text-white/50 hover:text-[#FF2E54] cursor-pointer"
+                            className="text-white/50 hover:text-[#E11D2E] cursor-pointer"
                             aria-label="Delete photo"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -4485,26 +4335,26 @@ export default function App() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-[#0B0B0D] border border-white/20 p-4">
                       <div className="font-mono-tech text-[10px] text-white/50">TOTAL RSVPS</div>
-                      <div className="font-display font-extrabold text-3xl text-[#00E5FF]">
+                      <div className="font-display font-extrabold text-3xl text-[#F4EFE6]">
                         {rsvps.length}
                       </div>
                     </div>
                     <div className="bg-[#0B0B0D] border border-white/20 p-4">
                       <div className="font-mono-tech text-[10px] text-white/50">CHECKED IN</div>
-                      <div className="font-display font-extrabold text-3xl text-[#FF2E54]">
+                      <div className="font-display font-extrabold text-3xl text-[#E11D2E]">
                         {rsvps.filter((r) => r.checkedIn).length}
                       </div>
                     </div>
                     <div className="bg-[#0B0B0D] border border-white/20 p-4">
-                      <div className="font-mono-tech text-[10px] text-white/50">DROP LIST SUBS</div>
-                      <div className="font-display font-extrabold text-3xl text-[#FFB800]">
+                      <div className="font-mono-tech text-[10px] text-white/50">LIST SUBSCRIBERS</div>
+                      <div className="font-display font-extrabold text-3xl text-[#F4EFE6]">
                         {subscribers.length}
                       </div>
                     </div>
                     <div className="bg-[#0B0B0D] border border-white/20 p-4 flex items-center justify-center">
                       <button
                         onClick={handleExportCsv}
-                        className="w-full py-3 bg-[#00E5FF] text-[#050505] font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full py-3 bg-[#E11D2E] text-white font-mono-tech text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Download className="w-4 h-4" /> EXPORT CSV
                       </button>
@@ -4538,7 +4388,7 @@ export default function App() {
 
                   <div className="overflow-x-auto border border-white/20">
                     <table className="w-full text-left font-mono-tech text-xs">
-                      <thead className="bg-white text-[#050505] uppercase text-[10px]">
+                      <thead className="bg-[#F4EFE6] text-[#050505] uppercase text-[10px]">
                         <tr>
                           <th className="p-3">DOOR</th>
                           <th className="p-3">PASS ID</th>
@@ -4564,7 +4414,7 @@ export default function App() {
                                 }
                                 className={`flex items-center gap-1.5 px-2.5 py-1 border text-[10px] font-bold uppercase cursor-pointer ${
                                   r.checkedIn
-                                    ? 'bg-[#00E5FF] text-[#050505] border-[#00E5FF]'
+                                    ? 'bg-[#E11D2E] text-white border-[#E11D2E]'
                                     : 'border-white/25 text-white/65 hover:border-white'
                                 }`}
                               >
@@ -4576,12 +4426,12 @@ export default function App() {
                                 {r.checkedIn ? 'IN' : 'CHECK IN'}
                               </button>
                             </td>
-                            <td className="p-3 font-bold text-[#00E5FF]">{r.id}</td>
+                            <td className="p-3 font-bold text-[#E11D2E]">{r.id}</td>
                             <td className="p-3">
                               <div>{r.name}</div>
                               <div className="text-[10px] text-white/55">{r.email}</div>
                             </td>
-                            <td className="p-3 text-[#FF007A]">{r.vibe}</td>
+                            <td className="p-3 text-[#F4EFE6]/85">{r.vibe}</td>
                             <td className="p-3 max-w-[180px] truncate">{r.eventTitle}</td>
                             <td className="p-3">{r.partySize}</td>
                           </tr>
@@ -4627,27 +4477,25 @@ export default function App() {
                   <div className="bg-[#0B0B0D] border-2 border-white/25 p-6 space-y-4">
                     <div className="border-b border-white/15 pb-3 font-mono-tech text-[11px] text-white/65">
                       <div>
-                        <strong className="text-white">FROM:</strong> OFFLIST PRESENTS &lt;{OFFICIAL_EMAIL}&gt;
+                        <strong className="text-[#F4EFE6]">FROM:</strong> OFFLIST PRESENTS &lt;{OFFICIAL_EMAIL}&gt;
                       </div>
                       <div>
-                        <strong className="text-white">SUBJECT:</strong>{' '}
+                        <strong className="text-[#F4EFE6]">SUBJECT:</strong>{' '}
                         {emailTemplate.subject.replace('{{PASS_CODE}}', 'OFL-26-8841')}
                       </div>
                     </div>
                     <div className="bg-[#050505] border border-white/20 p-6 space-y-4">
                       <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                        <span className="font-display font-extrabold text-xl uppercase">
-                          OFFLIST PRESENTS
-                        </span>
-                        <span className="px-2 py-0.5 bg-[#FF2E54] text-white font-mono-tech text-[10px] font-bold">
+                        <OfflistWordmark className="h-6 w-auto" showPresents={false} />
+                        <span className="px-2 py-0.5 bg-[#E11D2E] text-white font-mono-tech text-[10px] font-bold">
                           OFL-26-8841
                         </span>
                       </div>
                       <h4 className="font-display font-extrabold text-2xl uppercase">
                         {emailTemplate.headline}
                       </h4>
-                      <p className="text-sm text-white/75 leading-relaxed">{emailTemplate.body}</p>
-                      <div className="p-4 border border-white/20 bg-[#0B0B0D] font-mono-tech text-xs text-white/80">
+                      <p className="text-sm text-[#F4EFE6]/75 leading-relaxed">{emailTemplate.body}</p>
+                      <div className="p-4 border border-white/20 bg-[#0B0B0D] font-mono-tech text-xs text-[#F4EFE6]/80">
                         {emailTemplate.doorNote}
                       </div>
                       <div className="font-mono-tech text-[10px] text-white/50">
@@ -4663,14 +4511,14 @@ export default function App() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div className="lg:col-span-8 bg-[#0B0B0D] border border-white/20 p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-tech text-xs text-[#00E5FF] uppercase">
+                        <span className="font-mono-tech text-xs text-[#E11D2E] uppercase">
                           LIVE OG BANNER PREVIEW (1200 × 630)
                         </span>
                         <button
                           onClick={() =>
                             downloadCanvasPng(ogCanvasRef.current, 'og-banner-1200x630.png')
                           }
-                          className="px-4 py-2 bg-[#00E5FF] text-[#050505] font-mono-tech text-[11px] font-bold uppercase flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 bg-[#E11D2E] text-white font-mono-tech text-[11px] font-bold uppercase flex items-center gap-1.5 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" /> DOWNLOAD OG PNG
                         </button>
@@ -4685,7 +4533,7 @@ export default function App() {
 
                     <div className="lg:col-span-4 bg-[#0B0B0D] border border-white/20 p-6 space-y-4 flex flex-col justify-between">
                       <div>
-                        <div className="font-mono-tech text-xs text-[#FFB800] uppercase mb-3">
+                        <div className="font-mono-tech text-xs text-[#E11D2E] uppercase mb-3">
                           ICON, LOGO &amp; QR EXPORTS
                         </div>
                         <canvas
@@ -4699,7 +4547,7 @@ export default function App() {
                             onClick={() =>
                               downloadBlob(getLogoSvgString(true), 'favicon.svg', 'image/svg+xml')
                             }
-                            className="py-2 px-3 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
                           >
                             <span>favicon.svg</span> <Download className="w-3.5 h-3.5" />
                           </button>
@@ -4707,7 +4555,7 @@ export default function App() {
                             onClick={() =>
                               downloadCanvasPng(iconCanvasRef.current, 'favicon-512x512.png')
                             }
-                            className="py-2 px-3 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
                           >
                             <span>favicon-512x512.png</span> <Download className="w-3.5 h-3.5" />
                           </button>
@@ -4715,7 +4563,7 @@ export default function App() {
                             onClick={() =>
                               downloadCanvasPng(iconCanvasRef.current, 'apple-touch-icon.png', 180)
                             }
-                            className="py-2 px-3 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
                           >
                             <span>apple-touch-icon.png (180px)</span> <Download className="w-3.5 h-3.5" />
                           </button>
@@ -4723,7 +4571,7 @@ export default function App() {
                             onClick={() =>
                               downloadBlob(getLogoSvgString(true), 'offlist-logo-dark.svg', 'image/svg+xml')
                             }
-                            className="py-2 px-3 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
                           >
                             <span>offlist-logo-dark.svg</span> <Download className="w-3.5 h-3.5" />
                           </button>
@@ -4731,13 +4579,13 @@ export default function App() {
                             onClick={() =>
                               downloadBlob(getLogoSvgString(false), 'offlist-logo-light.svg', 'image/svg+xml')
                             }
-                            className="py-2 px-3 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[11px] text-left flex justify-between cursor-pointer"
                           >
                             <span>offlist-logo-light.svg</span> <Download className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => downloadQrPng(SITE_URL, 'offlist-website-qr.png')}
-                            className="py-2 px-3 bg-white text-[#050505] hover:bg-[#00E5FF] font-mono-tech text-[11px] font-bold text-left flex justify-between cursor-pointer"
+                            className="py-2 px-3 bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-[11px] font-bold text-left flex justify-between cursor-pointer"
                           >
                             <span>offlist-website-qr.png (1000px)</span> <Download className="w-3.5 h-3.5" />
                           </button>
@@ -4779,7 +4627,7 @@ export default function App() {
                               'text/plain'
                             )
                           }
-                          className="py-2.5 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[10px] uppercase cursor-pointer"
+                          className="py-2.5 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[10px] uppercase cursor-pointer"
                         >
                           robots.txt
                         </button>
@@ -4791,7 +4639,7 @@ export default function App() {
                               'application/xml'
                             )
                           }
-                          className="py-2.5 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[10px] uppercase cursor-pointer"
+                          className="py-2.5 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[10px] uppercase cursor-pointer"
                         >
                           sitemap.xml
                         </button>
@@ -4817,7 +4665,7 @@ export default function App() {
                               'application/manifest+json'
                             )
                           }
-                          className="py-2.5 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[10px] uppercase cursor-pointer"
+                          className="py-2.5 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[10px] uppercase cursor-pointer"
                         >
                           site.webmanifest
                         </button>
@@ -4834,14 +4682,14 @@ export default function App() {
                         <button
                           onClick={() => {
                             if (newPinDraft.trim().length < 4) {
-                              showToast('MIN 4 CHARACTERS', '#FF2E54');
+                              showToast('MIN 4 CHARACTERS', BRAND_RED);
                               return;
                             }
                             setAdminPin(newPinDraft.trim());
                             setNewPinDraft('');
-                            showToast('ADMIN PIN UPDATED', '#00E5FF');
+                            showToast('ADMIN PIN UPDATED', BRAND_OFFWHITE);
                           }}
-                          className="px-4 py-2 bg-white text-[#050505] hover:bg-[#00E5FF] font-mono-tech text-xs font-bold uppercase cursor-pointer"
+                          className="px-4 py-2 bg-[#F4EFE6] text-[#050505] hover:bg-[#E11D2E] hover:text-white font-mono-tech text-xs font-bold uppercase cursor-pointer"
                         >
                           SAVE PIN
                         </button>
@@ -4850,17 +4698,17 @@ export default function App() {
 
                     <div className="bg-[#0B0B0D] border border-white/20 p-6 flex flex-col">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono-tech text-xs text-[#00E5FF] uppercase flex items-center gap-2">
+                        <span className="font-mono-tech text-xs text-[#E11D2E] uppercase flex items-center gap-2">
                           <Code className="w-4 h-4" /> INDEX.HTML SEO &lt;HEAD&gt; SNIPPET
                         </span>
                         <button
-                          onClick={() => copyText(seoHeadSnippet, 'SEO HEAD SNIPPET COPIED', '#00E5FF')}
-                          className="px-3 py-1 border border-white/25 hover:border-[#00E5FF] font-mono-tech text-[10px] uppercase cursor-pointer"
+                          onClick={() => copyText(seoHeadSnippet, 'SEO HEAD SNIPPET COPIED', BRAND_RED)}
+                          className="px-3 py-1 border border-white/25 hover:border-[#E11D2E] font-mono-tech text-[10px] uppercase cursor-pointer"
                         >
                           COPY
                         </button>
                       </div>
-                      <pre className="flex-1 bg-[#050505] border border-white/15 p-4 font-mono-tech text-[11px] text-white/80 overflow-auto max-h-[300px]">
+                      <pre className="flex-1 bg-[#050505] border border-white/15 p-4 font-mono-tech text-[11px] text-[#F4EFE6]/80 overflow-auto max-h-[300px]">
                         {seoHeadSnippet}
                       </pre>
                     </div>
@@ -4873,11 +4721,11 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          TOAST NOTIFICATION
+          FLOATING PILL TOAST NOTIFICATION
       ==================================================================== */}
       {toast.msg && (
         <div
-          className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 bg-[#050505] border-2 font-mono-tech text-xs font-bold tracking-widest uppercase shadow-2xl flex items-center gap-2"
+          className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-full bg-[#0C0C10]/95 backdrop-blur-xl border font-mono-tech text-xs font-bold tracking-widest uppercase shadow-2xl flex items-center gap-2 whitespace-nowrap"
           style={{ borderColor: toast.color, color: toast.color }}
           role="status"
           aria-live="polite"

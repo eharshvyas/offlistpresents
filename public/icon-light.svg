@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="OFFLIST PRESENTS Light Icon">
+  <title>OFFLIST PRESENTS — Light Print Icon</title>
+  <rect width="512" height="512" fill="#F4EFE6"/>
+  <rect x="16" y="16" width="480" height="480" stroke="#050505" stroke-opacity="0.2" stroke-width="10"/>
+  <g fill="#050505">
+    <path fill-rule="evenodd" d="M36 168 H96 V336 H36 Z M53 188 V316 H79 V188 Z"/>
+    <path d="M108 168 H162 V190 H126 V236 H156 V258 H126 V336 H108 Z"/>
+    <path d="M174 168 H228 V190 H192 V236 H222 V258 H192 V336 H174 Z"/>
+    <path d="M240 168 H258 V314 H296 V336 H240 Z"/>
+    <path d="M308 168 H328 V336 H308 Z"/>
+    <path d="M342 168 H402 V190 H360 V238 H402 V336 H342 V314 H384 V260 H342 Z"/>
+    <path d="M414 168 H476 V190 H454 V336 H436 V190 H414 Z"/>
+  </g>
+  <line x1="22" y1="364" x2="490" y2="140" stroke="#E11D2E" stroke-width="26"/>
+</svg>
