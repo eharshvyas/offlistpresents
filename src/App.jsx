@@ -2194,7 +2194,12 @@ export default function App() {
           --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
         }
 
-        html { scroll-behavior: smooth; background: #050505; }
+        html { scroll-behavior: smooth; background: #050505; scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar { display: none; }
+        body { overflow-x: hidden; scrollbar-width: none; -ms-overflow-style: none; }
+        body::-webkit-scrollbar { display: none; }
+        *::-webkit-scrollbar { display: none; }
+        * { scrollbar-width: none; -ms-overflow-style: none; }
         .font-display { font-family: 'Syne', sans-serif; }
         .font-body { font-family: 'Space Grotesk', sans-serif; }
         .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
