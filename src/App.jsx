@@ -2347,7 +2347,7 @@ export default function App() {
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className="px-3.5 py-2 rounded-full font-mono-tech text-[11px] tracking-[0.16em] text-[#F4EFE6]/75 hover:text-[#F4EFE6] hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-none"
+                  className="px-3.5 py-2 rounded-full font-mono-tech text-[11px] tracking-[0.16em] text-[#F4EFE6]/75 hover:text-[#E11D2E] hover:bg-[#E11D2E]/10 active:text-[#E11D2E] transition-colors cursor-pointer focus-visible:outline-none"
                 >
                   <ScrambleText text={link.label} />
                 </button>
@@ -2377,11 +2377,11 @@ export default function App() {
               </a>
 
               <MagneticButton
-                onClick={() => openRsvp(featuredEvent?.title)}
-                data-cursor="RSVP"
+                onClick={() => window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=Inquiry — OFFLIST PRESENTS`}
+                data-cursor="INQUIRE"
                 className="px-4 sm:px-5 py-2 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-[11px] font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer shadow-[0_6px_24px_rgba(225,29,46,0.4)]"
               >
-                RSVP
+                INQUIRE
               </MagneticButton>
 
               <button
@@ -2412,7 +2412,7 @@ export default function App() {
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className="w-full text-left px-4 py-3 rounded-2xl font-mono-tech text-xs tracking-widest uppercase text-[#F4EFE6]/90 hover:bg-white/[0.08] transition-colors flex items-center justify-between"
+                  className="w-full text-left px-4 py-3 rounded-2xl font-mono-tech text-xs tracking-widest uppercase text-[#F4EFE6]/90 hover:bg-[#E11D2E]/15 hover:text-[#E11D2E] active:bg-[#E11D2E]/25 active:text-[#E11D2E] transition-colors flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#E11D2E]" />
@@ -2463,9 +2463,6 @@ export default function App() {
                   </span>
                   CHICAGO NIGHTLIFE &amp; PRODUCTION
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 font-mono-tech text-[10px] tracking-[0.16em] text-[#F4EFE6]/65 uppercase">
-                  41.8781° N · 21+
-                </div>
               </div>
 
               <h1 id="hero-heading" className="sr-only">
@@ -2492,20 +2489,13 @@ export default function App() {
                 citywide bar crawls and private venue takeovers.
               </p>
 
-              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3">
+              <div className="mt-7 sm:mt-8">
                 <MagneticButton
-                  onClick={() => openRsvp(featuredEvent?.title)}
-                  data-cursor="LOCK PASS"
+                  onClick={() => window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=Inquiry — OFFLIST PRESENTS`}
+                  data-cursor="INQUIRE"
                   className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#E11D2E] text-white hover:bg-[#F4EFE6] hover:text-[#050505] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_12px_34px_rgba(225,29,46,0.38)]"
                 >
-                  RSVP PRIORITY LIST <ArrowUpRight className="w-4 h-4" />
-                </MagneticButton>
-                <MagneticButton
-                  onClick={() => scrollTo('packages')}
-                  data-cursor="BOOK"
-                  className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/[0.06] hover:bg-[#F4EFE6] text-[#F4EFE6] hover:text-[#050505] border border-white/15 backdrop-blur-md font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer"
-                >
-                  CELEBRATE WITH US
+                  INQUIRE <Mail className="w-4 h-4" />
                 </MagneticButton>
               </div>
             </div>
@@ -3515,13 +3505,7 @@ export default function App() {
       {/* ====================================================================
           FLOATING NATIVE-APP MOBILE PILL DOCK
       ==================================================================== */}
-      <div className="sm:hidden fixed bottom-4 inset-x-4 z-40 rounded-full bg-[#0C0C10]/85 backdrop-blur-2xl border border-white/15 p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.85)] grid grid-cols-3 gap-1.5">
-        <button
-          onClick={() => openRsvp(featuredEvent?.title)}
-          className="py-3 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
-        >
-          RSVP
-        </button>
+      <div className="sm:hidden fixed bottom-4 inset-x-4 z-40 rounded-full bg-[#0C0C10]/85 backdrop-blur-2xl border border-white/15 p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.85)] grid grid-cols-2 gap-1.5">
         <button
           onClick={() => scrollTo('drops')}
           className="py-3 rounded-full bg-white/[0.06] text-[#F4EFE6] font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
@@ -3529,8 +3513,8 @@ export default function App() {
           EVENTS
         </button>
         <button
-          onClick={() => scrollTo('packages')}
-          className="py-3 rounded-full bg-white/[0.06] text-[#F4EFE6] font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
+          onClick={() => window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=Inquiry — OFFLIST PRESENTS`}
+          className="py-3 rounded-full bg-[#E11D2E] text-white font-mono-tech text-[11px] font-bold tracking-widest uppercase cursor-pointer"
         >
           INQUIRE
         </button>
