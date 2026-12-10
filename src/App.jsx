@@ -534,7 +534,7 @@ function OfflistWordmark({ className = 'h-9 w-auto', showPresents = true, dark =
   const fg = dark ? BRAND_OFFWHITE : '#050505';
   const subFg = dark ? 'rgba(244,239,230,0.68)' : 'rgba(5,5,5,0.68)';
   return (
-    <div className="inline-flex items-baseline gap-2.5 select-none">
+    <div className="inline-flex flex-col items-start select-none leading-none">
       <svg
         viewBox="0 0 264 78"
         fill="none"
@@ -555,7 +555,7 @@ function OfflistWordmark({ className = 'h-9 w-auto', showPresents = true, dark =
       </svg>
       {showPresents && (
         <span
-          className="font-mono-tech text-[10px] sm:text-[11px] font-bold tracking-[0.26em] uppercase"
+          className="font-mono-tech text-[8px] sm:text-[9px] font-bold tracking-[0.26em] uppercase mt-0.5"
           style={{ color: subFg }}
         >
           presents
@@ -2484,8 +2484,9 @@ export default function App() {
                   className="pointer-events-none absolute left-[-2%] right-[-2%] top-[44%] h-[6px] sm:h-[10px] rounded-full bg-[#E11D2E] -rotate-[9deg] shadow-[0_0_28px_rgba(225,29,46,0.6)]"
                 />
               </div>
-              <div className="mt-2 font-display font-extrabold text-[clamp(1.4rem,6vw,3.9rem)] leading-[0.95] tracking-[-0.02em] uppercase text-transparent [-webkit-text-stroke:1.4px_rgba(244,239,230,0.85)] whitespace-nowrap">
-                PRESENTS · CHICAGO
+              <div className="mt-2 font-display font-extrabold text-[clamp(1.4rem,6vw,3.9rem)] leading-[1.05] tracking-[-0.02em] uppercase text-transparent [-webkit-text-stroke:1.4px_rgba(244,239,230,0.85)]">
+                <span className="block whitespace-nowrap">PRESENTS</span>
+                <span className="block whitespace-nowrap">CHICAGO</span>
               </div>
 
               <p className="mt-5 sm:mt-6 max-w-xl text-[#F4EFE6]/78 text-[15px] sm:text-lg leading-relaxed">
