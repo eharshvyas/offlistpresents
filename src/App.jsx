@@ -2187,8 +2187,6 @@ export default function App() {
           TYPOGRAPHY, FLUID GLASSMORPHISM & MOBILE-FIRST MOTION STYLES
       ==================================================================== */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap');
-
         :root {
           --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
           --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
