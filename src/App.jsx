@@ -534,7 +534,7 @@ function OfflistWordmark({ className = 'h-9 w-auto', showPresents = true, dark =
   const fg = dark ? BRAND_OFFWHITE : '#050505';
   const subFg = dark ? 'rgba(244,239,230,0.68)' : 'rgba(5,5,5,0.68)';
   return (
-    <div className="inline-flex flex-col items-start select-none leading-none">
+    <div className="inline-flex flex-col items-center select-none leading-none">
       <svg
         viewBox="0 0 264 78"
         fill="none"
