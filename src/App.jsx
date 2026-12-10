@@ -2475,8 +2475,8 @@ export default function App() {
               </h1>
 
               {/* Monumental Edge-to-Edge Signature Tilted-Slash OFFLIST Display */}
-              <div className="relative inline-block max-w-full pr-1">
-                <div className="font-display font-extrabold text-[clamp(3.6rem,17vw,7.4rem)] leading-[0.92] tracking-[-0.045em] uppercase text-[#F4EFE6]">
+              <div className="relative w-fit">
+                <div className="font-display font-extrabold text-[clamp(2.8rem,14vw,7.4rem)] leading-[0.92] tracking-[-0.03em] uppercase text-[#F4EFE6] whitespace-nowrap">
                   OFFLIST
                 </div>
                 <div
@@ -2484,7 +2484,7 @@ export default function App() {
                   className="pointer-events-none absolute left-[-2%] right-[-2%] top-[44%] h-[6px] sm:h-[10px] rounded-full bg-[#E11D2E] -rotate-[9deg] shadow-[0_0_28px_rgba(225,29,46,0.6)]"
                 />
               </div>
-              <div className="mt-2 font-display font-extrabold text-[clamp(1.75rem,7.5vw,3.9rem)] leading-[0.95] tracking-[-0.03em] uppercase text-transparent [-webkit-text-stroke:1.4px_rgba(244,239,230,0.85)]">
+              <div className="mt-2 font-display font-extrabold text-[clamp(1.4rem,6vw,3.9rem)] leading-[0.95] tracking-[-0.02em] uppercase text-transparent [-webkit-text-stroke:1.4px_rgba(244,239,230,0.85)] whitespace-nowrap">
                 PRESENTS · CHICAGO
               </div>
 
